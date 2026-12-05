@@ -1,23 +1,18 @@
-# Dữ liệu: không đưa lên git, chỉ giữ script tải
 data/raw/*
 data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
-# Kết quả nặng
 results/**/*.parquet
 results/**/*.pt
 results/**/*.pkl
 mlruns/
-# Python
 __pycache__/
 *.pyc
 .venv/
 venv/
 .ipynb_checkpoints/
-# Hệ điều hành / IDE
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
-# Bí mật
 .env

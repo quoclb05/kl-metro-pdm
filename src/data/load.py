@@ -1,4 +1,4 @@
-"""Đọc MetroPT-3 và MetroPT-2 về cùng định dạng."""
+"""Đọc và kiểm tra dữ liệu MetroPT."""
 from pathlib import Path
 import pandas as pd
 
@@ -9,7 +9,7 @@ def load_metropt3(path: str | Path) -> pd.DataFrame:
     return df.set_index("timestamp").sort_index()
 
 def data_report(df: pd.DataFrame) -> pd.DataFrame:
-    """Từ điển biến nhanh: kiểu, min, max, % thiếu, số giá trị khác nhau."""
+    """Từ điển biến: kiểu, min, max, % thiếu, số giá trị khác nhau."""
     return pd.DataFrame({
         "dtype": df.dtypes.astype(str),
         "min": df.min(numeric_only=True),
