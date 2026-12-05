@@ -31,6 +31,6 @@ python scripts/download_data.py
 | Bộ | Nguồn | Ghi chú |
 |---|---|---|
 | MetroPT-3 | Davari et al. (2023), UCI, doi:10.24432/C5VW3R | 02–08/2020, 1.516.948 điểm, 15 biến, 4 sự cố chính thức |
-| MetroPT-2 | Zenodo, record 7766691 | 28/04–28/07/2022, 16 tín hiệu, 1 Hz |
+| MetroPT-2 | Veloso et al. (2022), Zenodo, doi:10.5281/zenodo.7766691 | 28/04–28/07/2022, 16 tín hiệu, 1 Hz |
 
 

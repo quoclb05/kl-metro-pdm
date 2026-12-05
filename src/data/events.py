@@ -19,3 +19,12 @@ OFFICIAL = pd.DataFrame(
 
 # TODO(tuần 1): điền 12 khoảng không chính thức từ bảng 16 khoảng của bài dự thi
 UNOFFICIAL = pd.DataFrame(columns=["id", "start", "end", "type"])
+
+# MetroPT-2 (Zenodo V2): 2 sự cố trong báo cáo của công ty vận hành
+OFFICIAL_MT2 = pd.DataFrame(
+    [
+        (1, "2022-06-04 10:19:24", "2022-06-04 14:22:39", "Air leak"),
+        (2, "2022-07-11 10:10:18", "2022-07-14 10:22:08", "Oil leak"),
+    ],
+    columns=["id", "start", "end", "type"],
+).assign(start=lambda d: pd.to_datetime(d.start), end=lambda d: pd.to_datetime(d.end))
