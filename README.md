@@ -21,7 +21,7 @@ experiment_log.csv   nhật ký thí nghiệm: mỗi lần chạy một dòng
 
 ```bash
 python -m venv .venv
-.venv\Scripts\activate          # Windows
+.venv\Scripts\activate
 pip install -r requirements.txt
 python scripts/download_data.py
 ```
@@ -36,5 +36,5 @@ python scripts/download_data.py
 ## Quy tắc
 
 - Mọi bảng, hình trong khóa luận sinh được từ code trong repo; ghi script tạo ra bảng/hình nào.
-- Trước khi chốt kết quả: đi qua checklist chống rò rỉ thông tin (Phụ lục C của G1).
+- Trước khi chốt kết quả: kiểm tra chống rò rỉ thông tin (chia theo thời gian, fit trên tập huấn luyện, có embargo).
 - Mỗi lần chạy ghi một dòng vào `experiment_log.csv`.
