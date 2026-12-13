@@ -1,1 +1,11 @@
 date,commit,config,fold,seed,stage,model,metric_main,value,notes
+2026-12-13,94a45ee,olp_cell0,olp_40_30_30,0,1,CNN-LSTM,MAE_1h,0.4097,epochs=40
+2026-12-13,94a45ee,olp_cell0,olp_40_30_30,0,1,CNN-LSTM,MAE_3h,0.4452,epochs=40
+2026-12-13,94a45ee,olp_cell0,olp_40_30_30,0,1,CNN-LSTM,MAE_6h,0.5131,epochs=40
+2026-12-13,94a45ee,olp_cell14_fix,olp_70_30,42,2,ARFC,F1_1h,0.8145,"variant A, delay 0 min"
+2026-12-13,94a45ee,olp_cell14_fix,olp_70_30,42,2,ARFC,F1_1h,0.4077,"variant B, delay 60 min"
+2026-12-13,94a45ee,olp_cell14_fix,olp_70_30,42,2,ARFC,F1_1h,0.1232,"variant B, delay 180 min"
+2026-12-13,94a45ee,olp_cell14_fix,olp_70_30,42,2,ARFC,F1_1h,0.0,"variant B, delay 360 min"
+2026-12-13,94a45ee,olp_cell14_fix,olp_70_30,42,2,ARFC,F1_1h,0.0,"variant C, delay 60 min"
+2026-12-13,94a45ee,olp_cell14_fix,olp_70_30,42,2,ARFC,F1_1h,0.0,"variant C, delay 180 min"
+2026-12-13,94a45ee,olp_cell14_fix,olp_70_30,42,2,ARFC,F1_1h,0.0,"variant C, delay 360 min"

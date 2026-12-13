@@ -1,4 +1,4 @@
-"""Tải và kiểm tra md5 của MetroPT-3 (UCI) và MetroPT-2 (Zenodo)."""
+"""Download MetroPT-3 (UCI) and MetroPT-2 (Zenodo) and verify md5."""
 import hashlib, zipfile
 from pathlib import Path
 import requests
@@ -42,15 +42,15 @@ def download(url: str, dest: Path) -> None:
 def main():
     for name, f in FILES.items():
         if not f["dest"].exists():
-            print(f"Tải {name} ...")
+            print(f"Downloading {name} ...")
             download(f["url"], f["dest"])
         got = md5(f["dest"])
-        print(f"{name}: md5 {'OK' if got == f['md5'] else 'KHÁC (' + got + ')'}")
+        print(f"{name}: md5 {'OK' if got == f['md5'] else 'MISMATCH (' + got + ')'}")
     out = RAW / "metropt3"
     if not (out / "MetroPT3(AirCompressor).csv").exists():
         with zipfile.ZipFile(FILES["metropt3"]["dest"]) as zf:
             zf.extractall(out)
-    print("Xong:", sorted(p.name for p in out.iterdir()))
+    print("Done:", sorted(p.name for p in out.iterdir()))
 
 if __name__ == "__main__":
     main()
