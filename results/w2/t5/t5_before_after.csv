@@ -1,0 +1,9 @@
+protocol,delay_h,f1_point,precision,recall,detected,outcome,L_onset_min,L_func_h,timely_2h,n_fa,fa_per_30d,data_days
+A: OLP notebook (label right after prediction),-1 (future),0.8145,0.8235,0.8058,1/1,pre_onset,36.0,5.1,1/1,1,0.57,52.7
+"ARFC, label delay 0 h",0,0.4129,0.3743,0.4604,1/1,timely,-23.0,4.12,1/1,1,0.57,52.7
+"ARFC, label delay 1 h",1,0.2462,0.2055,0.307,1/1,timely,-83.0,3.12,1/1,1,0.57,52.7
+"ARFC, label delay 3 h",3,0.0139,0.0109,0.0192,1/1,late,-205.0,1.08,0/1,1,0.57,52.7
+"ARFC, label delay 6 h",6,0.0,0.0,0.0,0/1,missed,,,0/1,1,0.57,52.7
+"ARFC, label delay 24 h",24,0.0,0.0,0.0,0/1,missed,,,0/1,4,2.28,52.7
+"ARFC, label delay real #4 (9.5) h",9.5,0.0,0.0,0.0,0/1,missed,,,0/1,1,0.57,52.7
+"ARFC, label delay real max (78) h",78,0.0,0.0,0.0,0/1,missed,,,0/1,5,2.85,52.7

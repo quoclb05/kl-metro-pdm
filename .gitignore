@@ -21,3 +21,6 @@ Thumbs.db
 *.keras
 ~$*
 *.tmp
+
+results/**/*.npz
+.pytest_cache/
