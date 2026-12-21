@@ -96,3 +96,28 @@ def test_10_label_delay():
     got = labels_available(y, t, d)
     assert got.index.max() == t - pd.Timedelta(d)
     assert (got.index <= t - pd.Timedelta(d)).all()
+
+
+def test_11_onset_not_evaluable_func_ok():
+    gap = (S - pd.Timedelta("7h"), S)
+    ev, _ = run(alerts_at(S + pd.Timedelta("1h")), gaps=[gap])
+    assert ev.outcome[0] == "timely"
+    assert pd.isna(ev.L_onset_h[0])
+    assert ev.L_func_h[0] == pytest.approx(5)
+
+
+def test_12_pre_alert_kept_with_low_pre_coverage():
+    gap = (S - pd.Timedelta("7h"), S - pd.Timedelta("2h"))
+    ev, _ = run(alerts_at(S - pd.Timedelta("1h")), gaps=[gap])
+    assert ev.cov_pre[0] < 0.5
+    assert ev.outcome[0] == "pre_onset"
+    assert ev.L_onset_h[0] == pytest.approx(1)
+
+
+def test_13_long_pre_alert_flagged():
+    a = pd.Series(False, index=IDX)
+    a.loc[S - pd.Timedelta("30h"):S + pd.Timedelta("1h")] = True
+    ev, s = run(a)
+    assert ev.L_onset_h[0] == pytest.approx(6)
+    assert ev.long_pre_alert[0]
+    assert s["n_fa"] == 0

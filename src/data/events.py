@@ -1,4 +1,5 @@
 """Sự cố trong MetroPT-3 và MetroPT-2."""
+import numpy as np
 import pandas as pd
 
 def _frame(rows):
@@ -14,6 +15,11 @@ OFFICIAL = _frame([
     (3, "2020-06-05 10:00", "2020-06-07 14:30", "Air leak"),
     (4, "2020-07-15 14:30", "2020-07-15 19:00", "Air leak"),
 ])
+
+# MetroPT-3: effective s, e = continuous compressor run (W2 T3), only for day/overnight records #1, #2 (G3 Q1)
+EFFECTIVE = OFFICIAL.copy()
+EFFECTIVE.loc[0, ["start", "end"]] = pd.to_datetime(["2020-04-18 00:23:59", "2020-04-19 01:55:36"])
+EFFECTIVE.loc[1, ["start", "end"]] = pd.to_datetime(["2020-05-29 23:14:56", "2020-05-30 05:56:46"])
 
 # MetroPT-3: khoảng rò khí không có trong báo cáo chính thức (Davari et al., 2021); che khi đánh giá
 UNOFFICIAL = _frame([
@@ -36,3 +42,12 @@ OFFICIAL_MT2 = _frame([
     (1, "2022-06-04 10:19:24", "2022-06-04 14:22:39", "Air leak"),
     (2, "2022-07-11 10:10:18", "2022-07-14 10:22:08", "Oil leak"),
 ])
+
+
+def healthy_mask(index, pre="6h", post="24h"):
+    """False inside official and unofficial intervals widened by a buffer."""
+    ok = np.ones(len(index), dtype=bool)
+    for df in (OFFICIAL, UNOFFICIAL):
+        for s, e in zip(df.start, df.end):
+            ok &= ~((index >= s - pd.Timedelta(pre)) & (index <= e + pd.Timedelta(post)))
+    return ok

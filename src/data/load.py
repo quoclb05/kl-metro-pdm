@@ -23,3 +23,14 @@ def find_gaps(df: pd.DataFrame, expected: str = "10s", factor: int = 6) -> pd.Da
     dt = df.index.to_series().diff()
     gaps = dt[dt > pd.Timedelta(expected) * factor]
     return pd.DataFrame({"gap_end": gaps.index, "gap_length": gaps.values})
+
+ANALOG = ["TP2", "TP3", "H1", "DV_pressure", "Reservoirs", "Oil_temperature", "Motor_current"]
+
+
+def find_frozen(df, cols=ANALOG, min_len="30min"):
+    """Spans where all analog signals repeat the last value for >= min_len."""
+    same = df[cols].ne(df[cols].shift()).sum(axis=1).eq(0)
+    t = df.index.to_series()
+    seg = t.groupby((~same).cumsum()).agg(["min", "max"])
+    seg = seg[seg["max"] - seg["min"] >= pd.Timedelta(min_len)]
+    return list(zip(seg["min"], seg["max"]))

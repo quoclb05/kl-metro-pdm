@@ -9,7 +9,7 @@ Run from repo root:  python scripts/w2_t1_stage1_fix.py --folds 1 2 3 4 --seeds 
 import argparse
 import datetime
 import json
-import subprocess
+import platform
 import sys
 import time
 from pathlib import Path
@@ -28,7 +28,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.data.events import OFFICIAL, UNOFFICIAL  # noqa: E402
 from src.data.folds import load_folds  # noqa: E402
-from src.data.load import load_metropt3  # noqa: E402
+from src.data.load import find_frozen, load_metropt3  # noqa: E402
+from src.eval.events import in_intervals  # noqa: E402
+from src.log import commit as git_commit  # noqa: E402
 
 RAW = ROOT / "data/raw/metropt3/MetroPT3(AirCompressor).csv"
 LOG = ROOT / "experiment_log.csv"
@@ -143,6 +145,10 @@ def run_fold(m, healthy, fold, r, seeds, args, out):
     X_tr, y_tr = tensors(i_tr)
     X_va, y_va = tensors(i_va)
     X_te, _ = tensors(i_te)
+    if args.save_val:  # all val windows at stride 1, for stage 2 thresholds (G3 2.5)
+        i_vall = window_starts(nan_row, len(m), *va, None)
+        X_vall, _ = tensors(i_vall)
+        va_healthy = np.array([healthy[i:i + WIN + max(HORIZONS.values())].all() for i in i_vall])
     va_all = np.ones(len(i_va), dtype=bool)
     info = dict(fold=int(fold), features=feats, targets=targets, n_train=len(i_tr), n_val=len(i_va),
                 n_test=len(i_te), n_test_healthy=int(te_healthy.sum()), stride=args.stride)
@@ -156,9 +162,9 @@ def run_fold(m, healthy, fold, r, seeds, args, out):
         model = build_model(WIN, X_tr.shape[2], y_tr.shape[1], args.lr)
         hist = model.fit(X_tr, y_tr, epochs=args.epochs, batch_size=512, validation_data=(X_va, y_va),
                          verbose=2, callbacks=[
-                             EarlyStopping(monitor="val_loss", patience=15, restore_best_weights=True),
+                             EarlyStopping(monitor="val_loss", patience=args.patience, restore_best_weights=True),
                              ReduceLROnPlateau(monitor="val_loss", factor=0.2, patience=5, min_lr=1e-6)])
-        store = dict(t=m.index[i_te + WIN - 1].asi8, healthy=te_healthy)
+        store = dict(t=m.index[i_te + WIN - 1].as_unit("ns").asi8, healthy=te_healthy)
         for part, starts, xs, subsets in (
                 ("val", i_va, X_va, (("val", va_all),)),
                 ("test", i_te, X_te, (("healthy", te_healthy), ("all", np.ones_like(te_healthy))))):
@@ -166,6 +172,14 @@ def run_fold(m, healthy, fold, r, seeds, args, out):
             rows += score(pred, starts, subsets, targets, y_scale, y_share, yq, ys, raw_y, fold, seed,
                           len(hist.history["loss"]), store if part == "test" else None)
         np.savez_compressed(out / f"fold{fold}_seed{seed}_test_pred.npz", targets=np.array(targets), **store)
+        (out / f"fold{fold}_seed{seed}_history.json").write_text(
+            json.dumps({k: [float(v) for v in vs] for k, vs in hist.history.items()}), encoding="utf-8")
+        if args.save_val:
+            vstore = dict(t=m.index[i_vall + WIN - 1].as_unit("ns").asi8, healthy=va_healthy)
+            pred = model.predict(X_vall, batch_size=1024, verbose=0)
+            rows += score(pred, i_vall, (("val_all", np.ones(len(i_vall), dtype=bool)),), targets, y_scale,
+                          y_share, yq, ys, raw_y, fold, seed, len(hist.history["loss"]), vstore)
+            np.savez_compressed(out / f"fold{fold}_seed{seed}_val_pred.npz", targets=np.array(targets), **vstore)
         tf.keras.backend.clear_session()
     return rows
 
@@ -208,6 +222,9 @@ def main():
                     help="target scaling; standard = linear, invertible without steps")
     ap.add_argument("--window", type=int, default=60, help="input window and rolling-feature length (min)")
     ap.add_argument("--step", type=int, default=1, help="minutes per sample")
+    ap.add_argument("--patience", type=int, default=15, help="EarlyStopping patience (epochs)")
+    ap.add_argument("--save-val", action="store_true", help="also save predictions on all val windows")
+    ap.add_argument("--config", default="w2_t1_fixed", help="config name for experiment_log.csv")
     ap.add_argument("--out", default=str(ROOT / "results/w2/t1"))
     args = ap.parse_args()
     STEP = args.step
@@ -217,33 +234,38 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     print(f"tensorflow {tf.__version__} | GPU: {tf.config.list_physical_devices('GPU')}")
 
-    m = minute_table(load_metropt3(RAW))
+    raw = load_metropt3(RAW)
+    frozen = find_frozen(raw)
+    m = minute_table(raw[~in_intervals(raw.index, frozen)])  # frozen logger data as gaps (G3 2.3)
+    print(f"frozen segments removed: {len(frozen)}")
     healthy = healthy_mask(m.index)
     folds = load_folds()
 
+    old = pd.read_csv(out / "t1_metrics.csv") if (out / "t1_metrics.csv").exists() else pd.DataFrame()
+    if len(old):  # rerun of some folds keeps the other folds' rows
+        old = old[~(old.fold.isin(args.folds) & old.seed.isin(args.seeds))]
     rows = []
     for f in args.folds:
         rows += run_fold(m, healthy, f, folds.loc[f], args.seeds, args, out)
         res = pd.DataFrame(rows)
-        res.to_csv(out / "t1_metrics.csv", index=False)
+        pd.concat([old, res], ignore_index=True).to_csv(out / "t1_metrics.csv", index=False)
 
-    tab = (res[res.subset == "healthy"]
+    tab = (pd.concat([old, res], ignore_index=True).query("subset == 'healthy'")
            .groupby(["horizon", "variable", "unit"])[["mae", "rmse", "mae_persist", "rmse_persist", "skill_mae"]]
            .mean().round(4))
     tab.to_csv(out / "t1_summary.csv")
     with pd.option_context("display.width", 200):
         print(tab.to_string())
 
-    try:
-        commit = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True).strip()
-    except Exception:
-        commit = "unknown"
+    commit = git_commit()  # '-dirty' when tracked files changed (G1 Appendix C)
     log = (res[res.subset == "healthy"].groupby(["fold", "seed", "horizon"])
            .agg(value=("skill_mae", "mean"), epochs=("epochs", "first")).reset_index())
-    pd.DataFrame(dict(date=datetime.date.today(), commit=commit, config="w2_t1_fixed", fold=log.fold,
+    pd.DataFrame(dict(date=datetime.date.today(), commit=commit, config=args.config, fold=log.fold,
                       seed=log.seed, stage=1, model="CNN-LSTM", metric_main="skill_MAE_vs_persist_" + log.horizon,
                       value=log.value.round(4), notes="epochs=" + log.epochs.astype(str)
-                      + f";stride={args.stride};lr={args.lr};y_scaler={args.y_scaler};window={args.window};step={STEP}")).to_csv(LOG, mode="a", header=False, index=False)
+                      + f";stride={args.stride};lr={args.lr};y_scaler={args.y_scaler};window={args.window};step={STEP}"
+                      + f";max_epochs={args.epochs};patience={args.patience}"
+                      + f";frozen_removed;hw={platform.machine()}/{platform.processor() or 'cpu'}")).to_csv(LOG, mode="a", header=False, index=False)
     print("Saved ->", out)
 
 

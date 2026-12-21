@@ -41,12 +41,14 @@ def cycles(raw):
 
 
 def minute_features(raw, seg):
-    m = raw[["TP3", "Reservoirs", "Motor_current", "Oil_temperature"]].resample("1min").mean()
-    m["comp_on"] = loading(raw).astype(float).resample("1min").mean()
-    m["LPS"] = raw["LPS"].resample("1min").max()
+    """Minute bins labelled at their right edge, so a value is stamped when it is known (causal)."""
+    rs = dict(rule="1min", label="right", closed="left")
+    m = raw[["TP3", "Reservoirs", "Motor_current", "Oil_temperature"]].resample(**rs).mean()
+    m["comp_on"] = loading(raw).astype(float).resample(**rs).mean()
+    m["LPS"] = raw["LPS"].resample(**rs).max()
     m["duty30"] = m["comp_on"].rolling(30, min_periods=15).mean()
     m["duty60"] = m["comp_on"].rolling(60, min_periods=30).mean()
-    starts = seg.loc[seg["on"] == 1, "start"].dt.floor("1min").value_counts()
+    starts = seg.loc[seg["on"] == 1, "start"].dt.ceil("1min").value_counts()
     m["cycles_h"] = starts.reindex(m.index, fill_value=0).rolling(60, min_periods=30).sum()
     return m
 
