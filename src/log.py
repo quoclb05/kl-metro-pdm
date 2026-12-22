@@ -11,10 +11,11 @@ COLS = ["date", "commit", "config", "fold", "seed", "stage", "model", "metric_ma
 
 
 def commit():
-    """Short hash; '-dirty' if tracked files changed since that commit."""
+    """Short hash; '-dirty' if tracked files other than the log itself changed since that commit."""
     git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     h = git("rev-parse", "--short", "HEAD")
-    return h + ("-dirty" if git("status", "--porcelain", "--untracked-files=no") else "")
+    changed = git("status", "--porcelain", "--untracked-files=no", "--", ".", f":!{LOG.name}")
+    return h + ("-dirty" if changed else "")
 
 
 def log_runs(rows, config, notes=""):

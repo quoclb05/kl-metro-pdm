@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 
 from src.data.cycle_features import cycle_features
-from src.models.detectors import ECOD, calibrator, pick_threshold
+from src.models.detectors import AE, ECOD, LOF, PCA, calibrator, pick_threshold
 
 RNG = np.random.default_rng(0)
 TRAIN = RNG.normal(size=(2000, 3))
@@ -19,6 +19,26 @@ def test_ecod_score_independent_of_other_rows():
     x = np.array([[1.0, -0.5, 2.0]])
     batch = np.vstack([x, RNG.normal(loc=10, size=(500, 3))])
     assert d.score(x)[0] == d.score(batch)[0]
+
+
+def test_ae_outlier_scores_higher():
+    d = AE(seed=0).fit(TRAIN)
+    s = d.score(np.array([[0, 0, 0], [6, -6, 6]]))
+    assert s[1] > s[0]
+
+
+def test_pca_off_plane_scores_higher():
+    x = RNG.normal(size=(2000, 1))
+    train = np.hstack([x, 2 * x, -x]) + RNG.normal(scale=0.05, size=(2000, 3))
+    d = PCA().fit(train)
+    s = d.score(np.array([[1, 2, -1], [1, -2, 1]]))
+    assert s[1] > s[0]
+
+
+def test_lof_outlier_scores_higher():
+    d = LOF(seed=0).fit(TRAIN)
+    s = d.score(np.array([[0, 0, 0], [6, -6, 6]]))
+    assert s[1] > s[0]
 
 
 def test_calibrator():

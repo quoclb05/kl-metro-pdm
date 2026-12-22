@@ -1,0 +1,17 @@
+detector,detected,pre_onset,fa_per_30d,fa_fold1,fa_fold2_4,lead4_h
+AE_res6h_s0,4,2,12.96,27,35,4.95
+AE_res6h_s1,3,1,6.27,14,16,2.77
+AE_res6h_s2,2,1,1.25,4,2,2.75
+ECOD_res6h_s0,4,0,36.57,173,2,-0.12
+ECOD_res6h_s1,3,2,3.76,13,5,-0.08
+ECOD_res6h_s2,4,3,7.73,33,4,0.28
+IForest_res6h_s0,4,3,9.82,45,2,4.93
+IForest_res6h_s1,1,0,10.45,50,0,
+IForest_res6h_s2,1,0,10.45,50,0,
+LOF_res6h_s0,1,0,18.39,23,65,
+LOF_res6h_s1,4,1,25.5,93,29,5.0
+LOF_res6h_s2,2,0,5.02,22,2,-2.32
+PCA_res6h_s0,4,1,10.66,17,34,4.92
+PCA_res6h_s1,4,2,11.91,31,26,5.0
+PCA_res6h_s2,4,2,6.27,26,4,3.28
+duty60>=0.5,4,1,2.09,10,0,

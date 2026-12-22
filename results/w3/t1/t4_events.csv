@@ -1,0 +1,33 @@
+events_def,detector,fold,id,s,e,cov_pre,cov_in,t_a,L_onset_h,L_func_h,timely,long_pre_alert,outcome
+official,LPS_inservice_x10,1,1,2020-04-18 00:00:00,2020-04-18 23:59:00,0.0,0.983,,,,False,False,missed
+official,LPS_inservice_x10,2,2,2020-05-29 23:30:00,2020-05-30 06:00:00,1.0,1.0,,,,False,False,missed
+official,LPS_inservice_x10,3,3,2020-06-05 10:00:00,2020-06-07 14:30:00,1.0,0.908,,,,False,False,missed
+official,LPS_inservice_x10,4,4,2020-07-15 14:30:00,2020-07-15 19:00:00,1.0,0.991,2020-07-15 17:21:00,-2.85,1.65,False,False,late
+official,LPS_inservice_x30,1,1,2020-04-18 00:00:00,2020-04-18 23:59:00,0.0,0.983,,,,False,False,missed
+official,LPS_inservice_x30,2,2,2020-05-29 23:30:00,2020-05-30 06:00:00,1.0,1.0,,,,False,False,missed
+official,LPS_inservice_x30,3,3,2020-06-05 10:00:00,2020-06-07 14:30:00,1.0,0.908,,,,False,False,missed
+official,LPS_inservice_x30,4,4,2020-07-15 14:30:00,2020-07-15 19:00:00,1.0,0.991,2020-07-15 17:21:00,-2.85,1.65,False,False,late
+official,LPS_inservice_x60,1,1,2020-04-18 00:00:00,2020-04-18 23:59:00,0.0,0.983,,,,False,False,missed
+official,LPS_inservice_x60,2,2,2020-05-29 23:30:00,2020-05-30 06:00:00,1.0,1.0,,,,False,False,missed
+official,LPS_inservice_x60,3,3,2020-06-05 10:00:00,2020-06-07 14:30:00,1.0,0.908,,,,False,False,missed
+official,LPS_inservice_x60,4,4,2020-07-15 14:30:00,2020-07-15 19:00:00,1.0,0.991,2020-07-15 17:21:00,-2.85,1.65,False,False,late
+official,duty60>=0.5,1,1,2020-04-18 00:00:00,2020-04-18 23:59:00,0.0,0.983,2020-04-18 00:54:00,,23.083333333333332,True,False,timely
+official,duty60>=0.5,2,2,2020-05-29 23:30:00,2020-05-30 06:00:00,1.0,1.0,2020-05-29 23:41:00,-0.18333333333333332,6.316666666666666,True,False,timely
+official,duty60>=0.5,3,3,2020-06-05 10:00:00,2020-06-07 14:30:00,1.0,0.908,2020-06-05 10:17:00,-0.2833333333333333,52.21666666666667,True,False,timely
+official,duty60>=0.5,4,4,2020-07-15 14:30:00,2020-07-15 19:00:00,1.0,0.991,2020-07-15 12:33:00,1.95,6.45,True,False,pre_onset
+effective,LPS_inservice_x10,1,1,2020-04-18 00:23:59,2020-04-19 01:55:36,0.0,1.0,,,,False,False,missed
+effective,LPS_inservice_x10,2,2,2020-05-29 23:14:56,2020-05-30 05:56:46,1.0,1.0,,,,False,False,missed
+effective,LPS_inservice_x10,3,3,2020-06-05 10:00:00,2020-06-07 14:30:00,1.0,0.908,,,,False,False,missed
+effective,LPS_inservice_x10,4,4,2020-07-15 14:30:00,2020-07-15 19:00:00,1.0,0.991,2020-07-15 17:21:00,-2.85,1.65,False,False,late
+effective,LPS_inservice_x30,1,1,2020-04-18 00:23:59,2020-04-19 01:55:36,0.0,1.0,,,,False,False,missed
+effective,LPS_inservice_x30,2,2,2020-05-29 23:14:56,2020-05-30 05:56:46,1.0,1.0,,,,False,False,missed
+effective,LPS_inservice_x30,3,3,2020-06-05 10:00:00,2020-06-07 14:30:00,1.0,0.908,,,,False,False,missed
+effective,LPS_inservice_x30,4,4,2020-07-15 14:30:00,2020-07-15 19:00:00,1.0,0.991,2020-07-15 17:21:00,-2.85,1.65,False,False,late
+effective,LPS_inservice_x60,1,1,2020-04-18 00:23:59,2020-04-19 01:55:36,0.0,1.0,,,,False,False,missed
+effective,LPS_inservice_x60,2,2,2020-05-29 23:14:56,2020-05-30 05:56:46,1.0,1.0,,,,False,False,missed
+effective,LPS_inservice_x60,3,3,2020-06-05 10:00:00,2020-06-07 14:30:00,1.0,0.908,,,,False,False,missed
+effective,LPS_inservice_x60,4,4,2020-07-15 14:30:00,2020-07-15 19:00:00,1.0,0.991,2020-07-15 17:21:00,-2.85,1.65,False,False,late
+effective,duty60>=0.5,1,1,2020-04-18 00:23:59,2020-04-19 01:55:36,0.0,1.0,2020-04-18 00:54:00,,25.026666666666667,True,False,timely
+effective,duty60>=0.5,2,2,2020-05-29 23:14:56,2020-05-30 05:56:46,1.0,1.0,2020-05-29 23:41:00,-0.43444444444444447,6.262777777777778,True,False,timely
+effective,duty60>=0.5,3,3,2020-06-05 10:00:00,2020-06-07 14:30:00,1.0,0.908,2020-06-05 10:17:00,-0.2833333333333333,52.21666666666667,True,False,timely
+effective,duty60>=0.5,4,4,2020-07-15 14:30:00,2020-07-15 19:00:00,1.0,0.991,2020-07-15 12:33:00,1.95,6.45,True,False,pre_onset

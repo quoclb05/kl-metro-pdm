@@ -4,7 +4,9 @@ Residual r = true - pred at horizon H, stamped when the truth is known: t_last_i
 DV_pressure dropped (G3 2.5). Per fold k: fit on the healthy first half of fold k validation (stage-1
 training residuals are in-sample), threshold on the second halves of validation 1..k (expanding window,
 G3 2.2), budget 1 FA/30 days. One detector per stage-1 seed; IForest uses the same seed.
-Run from repo root:  python scripts/w3_t2a_residual_detectors.py --horizon 1h
+--fit expanding: fit on the healthy first halves of validation 1..k pooled (each fold's own stage-1
+residuals), as Davari et al. (2021) train on a longer normal window; output goes to t2a_fitexp.
+Run from repo root:  python scripts/w3_t2a_residual_detectors.py --horizon 1h [--fit expanding]
 """
 import argparse
 import sys
@@ -24,7 +26,7 @@ from src.data.events import EFFECTIVE, OFFICIAL, UNOFFICIAL  # noqa: E402
 from src.data.folds import load_folds  # noqa: E402
 from src.eval.events import evaluate_events, merge_intervals, pooled_fa_rate, to_intervals  # noqa: E402
 from src.log import log_runs  # noqa: E402
-from src.models.detectors import ECOD, IForest, calibrator, pick_threshold  # noqa: E402
+from src.models.detectors import AE, ECOD, LOF, PCA, IForest, calibrator, pick_threshold  # noqa: E402
 
 T6 = ROOT / "results/w3/t6"
 DROP = ["DV_pressure"]
@@ -45,12 +47,20 @@ def residuals(fold, seed, part, h):
     return pd.DataFrame(r, index=idx).sort_index(), pd.Series(z["healthy"], index=idx).sort_index()
 
 
-def fold_score(fold, seed, Det, h, r):
-    """Smoothed calibrated score on val second half + test, on a minute grid."""
+def fit_rows(fold, seed, h, r):
+    """Healthy residuals in the first half of fold validation."""
     rv, hv = residuals(fold, seed, "val", h)
+    mid = r.val_start + (r.train_end - r.val_start) / 2
+    return rv[(rv.index < mid) & hv.to_numpy()].to_numpy()
+
+
+def fold_score(fold, seed, Det, h, r, fit=None):
+    """Smoothed calibrated score on val second half + test, on a minute grid."""
+    rv, _ = residuals(fold, seed, "val", h)
     rt, _ = residuals(fold, seed, "test", h)
     mid = r.val_start + (r.train_end - r.val_start) / 2
-    fit = rv[(rv.index < mid) & hv.to_numpy()].to_numpy()
+    if fit is None:
+        fit = fit_rows(fold, seed, h, r)
     d = Det().fit(fit)
     cal = calibrator(d.score(fit))
     x = pd.concat([rv[rv.index >= mid], rt])
@@ -70,9 +80,10 @@ def lead_first(a, events, eid, gaps, masks, r):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--horizon", choices=list(HZ), default="1h")
-    ap.add_argument("--out", default=str(ROOT / "results/w3/t2a"))
+    ap.add_argument("--fit", choices=["own", "expanding"], default="own")
+    ap.add_argument("--out", default=None)
     args = ap.parse_args()
-    out = Path(args.out)
+    out = Path(args.out or ROOT / ("results/w3/t2a" if args.fit == "own" else "results/w3/t2a_fitexp"))
     out.mkdir(parents=True, exist_ok=True)
 
     fz = pd.read_csv(ROOT / "results/w3/t1/frozen_segments.csv")
@@ -85,11 +96,14 @@ def main():
 
     alerts, thr_rows, lead_rows = {}, [], []
     for seed in seeds:
-        for det, Det in [("ECOD", ECOD), ("IForest", partial(IForest, seed=seed))]:
+        for det, Det in [("ECOD", ECOD), ("PCA", PCA), ("IForest", partial(IForest, seed=seed)),
+                         ("AE", partial(AE, seed=seed)), ("LOF", partial(LOF, seed=seed))]:
             name = f"{det}_res{args.horizon}_s{seed}"
             sc, mids = {}, {}
             for k, r in folds.iterrows():
-                sc[k], mids[k], n_fit = fold_score(k, seed, Det, args.horizon, r)
+                fit = (np.vstack([fit_rows(j, seed, args.horizon, folds.loc[j]) for j in folds.loc[:k].index])
+                       if args.fit == "expanding" else None)
+                sc[k], mids[k], n_fit = fold_score(k, seed, Det, args.horizon, r, fit)
                 print(f"  {name} fold {k}: fit rows {n_fit}")
             a = pd.Series(False, index=pd.date_range(min(s.index[0] for s in sc.values()),
                                                      max(s.index[-1] for s in sc.values()), freq="1min"))
@@ -133,12 +147,12 @@ def main():
               .merge(per[per.fold > 1].groupby("detector").n_fa.sum().rename("fa_fold2_4"), on="detector")
               .merge(lead, on="detector", how="left"))
     spread.to_csv(out / f"t2a_spread{sfx}.csv", index=False)
-    for det in ("ECOD", "IForest"):
+    for det in ("ECOD", "PCA", "IForest", "AE", "LOF"):
         g = spread[spread.detector.str.startswith(det)]
         log_runs([dict(fold="pooled", seed="-".join(map(str, seeds)), stage=2, model=f"{det}|res{args.horizon}|official",
                        metric_main=f"{c}_mean", value=round(g[c].mean(), 3))
                   for c in ("detected", "pre_onset", "fa_fold1", "fa_fold2_4", "lead4_h")],
-                 "w3_t2a_residual", f"horizon={args.horizon};drop={DROP};smooth={SMOOTH};fit=val first half;"
+                 "w3_t2a_residual", f"horizon={args.horizon};drop={DROP};smooth={SMOOTH};fit={args.fit} val first half;"
                                     f"thr=val second halves 1..k")
     with pd.option_context("display.width", 250, "display.max_columns", 30):
         print("\n", thr.pivot(index="fold", columns="detector", values="threshold").to_string())

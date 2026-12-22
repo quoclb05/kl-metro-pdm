@@ -1,0 +1,16 @@
+detector,lead4_h
+ECOD_res1h_s0,
+PCA_res1h_s0,
+IForest_res1h_s0,3.28
+AE_res1h_s0,10.0
+LOF_res1h_s0,
+ECOD_res1h_s1,
+PCA_res1h_s1,
+IForest_res1h_s1,
+AE_res1h_s1,10.0
+LOF_res1h_s1,
+ECOD_res1h_s2,
+PCA_res1h_s2,
+IForest_res1h_s2,
+AE_res1h_s2,
+LOF_res1h_s2,

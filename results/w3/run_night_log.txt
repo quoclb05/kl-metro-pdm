@@ -1,0 +1,97 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261221232152
+Username: QLO\Qlo
+RunAs User: QLO\Qlo
+Configuration Name: 
+Machine: QLO (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\run_w3_night.ps1
+Process ID: 46476
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+=== 23:21:52 install xgboost ===
+
+FAILED: install xgboost
+
+=== 23:21:57 pytest ===
+
+
+=== 23:22:01 t2a_1h ===
+
+PS>TerminatingError(): "The pipeline has been stopped."
+>> TerminatingError(): "The pipeline has been stopped."
+>> TerminatingError(): "The pipeline has been stopped."
+>> $global:?
+True
+**********************
+Windows PowerShell transcript end
+End time: 20261221232246
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261221232251
+Username: QLO\Qlo
+RunAs User: QLO\Qlo
+Configuration Name: 
+Machine: QLO (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\run_w3_night.ps1
+Process ID: 45948
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+=== 23:22:51 install xgboost ===
+
+
+=== 23:22:57 pytest ===
+
+
+=== 23:23:01 t2a_1h ===
+
+
+=== 23:23:52 t2a_1h_exp ===
+
+
+=== 23:24:56 t2a_6h ===
+
+
+=== 23:25:58 t2a_6h_exp ===
+
+
+=== 23:27:23 t2d_1h ===
+
+
+=== 23:29:08 t2d_3h ===
+
+
+=== 23:31:06 t2d_6h ===
+
+
+=== 23:33:12 t7_cycle_forecast ===
+
+
+=== 23:35:02 t6_lgbm_dm ===
+
+
+=== 23:35:46 overview ===
+
+
+All steps done.
+**********************
+Windows PowerShell transcript end
+End time: 20261221233548
+**********************

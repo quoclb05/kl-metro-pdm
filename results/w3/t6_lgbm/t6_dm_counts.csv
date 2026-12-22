@@ -1,0 +1,10 @@
+a,b,horizon,b_better,sig_a,sig_b,sig_a_nonoverlap,sig_b_nonoverlap,tests
+CNN-LSTM,LightGBM,1h,82,9,72,4,54,96
+CNN-LSTM,LightGBM,3h,61,16,43,4,38,96
+CNN-LSTM,LightGBM,6h,64,9,34,5,23,96
+CNN-LSTM,persistence,1h,11,82,9,56,4,96
+CNN-LSTM,persistence,3h,10,78,4,44,1,96
+CNN-LSTM,persistence,6h,6,77,3,25,1,96
+LightGBM,persistence,1h,1,29,1,19,0,32
+LightGBM,persistence,3h,2,28,0,17,0,32
+LightGBM,persistence,6h,2,28,0,13,0,32

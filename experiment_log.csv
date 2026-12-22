@@ -245,3 +245,639 @@ date,commit,config,fold,seed,stage,model,metric_main,value,notes
 2026-12-21,055ee7e,w3_t6_stage1,4,2,1,CNN-LSTM,skill_MAE_vs_persist_1h,0.2279,"epochs=39;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
 2026-12-21,055ee7e,w3_t6_stage1,4,2,1,CNN-LSTM,skill_MAE_vs_persist_3h,0.2206,"epochs=39;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
 2026-12-21,055ee7e,w3_t6_stage1,4,2,1,CNN-LSTM,skill_MAE_vs_persist_6h,0.2401,"epochs=39;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,1,0,1,CNN-LSTM,skill_MAE_vs_persist_1h,0.0379,"epochs=137;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,1,0,1,CNN-LSTM,skill_MAE_vs_persist_3h,0.086,"epochs=137;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,1,0,1,CNN-LSTM,skill_MAE_vs_persist_6h,0.1465,"epochs=137;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,1,1,1,CNN-LSTM,skill_MAE_vs_persist_1h,0.0526,"epochs=128;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,1,1,1,CNN-LSTM,skill_MAE_vs_persist_3h,0.0638,"epochs=128;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,1,1,1,CNN-LSTM,skill_MAE_vs_persist_6h,0.1472,"epochs=128;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,1,2,1,CNN-LSTM,skill_MAE_vs_persist_1h,-0.0442,"epochs=300;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,1,2,1,CNN-LSTM,skill_MAE_vs_persist_3h,0.0062,"epochs=300;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,1,2,1,CNN-LSTM,skill_MAE_vs_persist_6h,0.0386,"epochs=300;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,2,0,1,CNN-LSTM,skill_MAE_vs_persist_1h,0.3174,"epochs=67;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,2,0,1,CNN-LSTM,skill_MAE_vs_persist_3h,0.3121,"epochs=67;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,2,0,1,CNN-LSTM,skill_MAE_vs_persist_6h,0.2667,"epochs=67;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,2,1,1,CNN-LSTM,skill_MAE_vs_persist_1h,0.2976,"epochs=67;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,2,1,1,CNN-LSTM,skill_MAE_vs_persist_3h,0.3107,"epochs=67;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,2,1,1,CNN-LSTM,skill_MAE_vs_persist_6h,0.2493,"epochs=67;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,2,2,1,CNN-LSTM,skill_MAE_vs_persist_1h,0.3146,"epochs=73;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,2,2,1,CNN-LSTM,skill_MAE_vs_persist_3h,0.3217,"epochs=73;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,2,2,1,CNN-LSTM,skill_MAE_vs_persist_6h,0.2698,"epochs=73;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,3,0,1,CNN-LSTM,skill_MAE_vs_persist_1h,0.3619,"epochs=99;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,3,0,1,CNN-LSTM,skill_MAE_vs_persist_3h,0.3184,"epochs=99;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,3,0,1,CNN-LSTM,skill_MAE_vs_persist_6h,0.4142,"epochs=99;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,3,1,1,CNN-LSTM,skill_MAE_vs_persist_1h,0.3347,"epochs=67;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,3,1,1,CNN-LSTM,skill_MAE_vs_persist_3h,0.3118,"epochs=67;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,3,1,1,CNN-LSTM,skill_MAE_vs_persist_6h,0.3887,"epochs=67;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,3,2,1,CNN-LSTM,skill_MAE_vs_persist_1h,0.337,"epochs=69;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,3,2,1,CNN-LSTM,skill_MAE_vs_persist_3h,0.3145,"epochs=69;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,3,2,1,CNN-LSTM,skill_MAE_vs_persist_6h,0.3858,"epochs=69;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,4,0,1,CNN-LSTM,skill_MAE_vs_persist_1h,0.2405,"epochs=59;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,4,0,1,CNN-LSTM,skill_MAE_vs_persist_3h,0.2604,"epochs=59;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,4,0,1,CNN-LSTM,skill_MAE_vs_persist_6h,0.2841,"epochs=59;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,4,1,1,CNN-LSTM,skill_MAE_vs_persist_1h,0.2346,"epochs=55;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,4,1,1,CNN-LSTM,skill_MAE_vs_persist_3h,0.2524,"epochs=55;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,4,1,1,CNN-LSTM,skill_MAE_vs_persist_6h,0.2614,"epochs=55;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,4,2,1,CNN-LSTM,skill_MAE_vs_persist_1h,0.2279,"epochs=54;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,4,2,1,CNN-LSTM,skill_MAE_vs_persist_3h,0.2206,"epochs=54;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d,w3_t6_stage1_e300p30,4,2,1,CNN-LSTM,skill_MAE_vs_persist_6h,0.2401,"epochs=54;stride=5;lr=0.001;y_scaler=quantile;window=120;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res1h|official,detected_mean,1.667,horizon=1h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res1h|official,pre_onset_mean,0.333,horizon=1h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res1h|official,fa_fold1_mean,78.333,horizon=1h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res1h|official,fa_fold2_4_mean,0.333,horizon=1h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res1h|official,lead4_h_mean,,horizon=1h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res1h|official,detected_mean,3.333,horizon=1h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res1h|official,pre_onset_mean,1.333,horizon=1h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res1h|official,fa_fold1_mean,47.333,horizon=1h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res1h|official,fa_fold2_4_mean,0.667,horizon=1h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res1h|official,lead4_h_mean,3.28,horizon=1h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res3h|official,detected_mean,3.0,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res3h|official,pre_onset_mean,1.333,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res3h|official,fa_fold1_mean,103.333,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res3h|official,fa_fold2_4_mean,2.333,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res3h|official,lead4_h_mean,,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res3h|official,detected_mean,4.0,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res3h|official,pre_onset_mean,2.0,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res3h|official,fa_fold1_mean,47.667,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res3h|official,fa_fold2_4_mean,1.333,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res3h|official,lead4_h_mean,0.893,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res6h|official,detected_mean,3.333,horizon=6h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res6h|official,pre_onset_mean,0.667,horizon=6h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res6h|official,fa_fold1_mean,73.0,horizon=6h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res6h|official,fa_fold2_4_mean,6.0,horizon=6h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res6h|official,lead4_h_mean,-0.1,horizon=6h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res6h|official,detected_mean,3.0,horizon=6h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res6h|official,pre_onset_mean,1.333,horizon=6h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res6h|official,fa_fold1_mean,48.333,horizon=6h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res6h|official,fa_fold2_4_mean,2.0,horizon=6h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res6h|official,lead4_h_mean,1.15,horizon=6h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s0|official,detected,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s0|official,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s0|official,timely_2h,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s0|official,fa_per_30d,18.18,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s1|official,detected,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s1|official,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s1|official,timely_2h,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s1|official,fa_per_30d,24.87,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s2|official,detected,2.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s2|official,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s2|official,timely_2h,2.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s2|official,fa_per_30d,32.6,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,ECOD|official,detected,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,ECOD|official,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,ECOD|official,timely_2h,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,ECOD|official,fa_per_30d,24.03,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s0|official,detected,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s0|official,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s0|official,timely_2h,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s0|official,fa_per_30d,18.81,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s1|official,detected,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s1|official,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s1|official,timely_2h,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s1|official,fa_per_30d,19.23,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s2|official,detected,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s2|official,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s2|official,timely_2h,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s2|official,fa_per_30d,21.11,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s3|official,detected,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s3|official,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s3|official,timely_2h,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s3|official,fa_per_30d,17.56,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s4|official,detected,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s4|official,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s4|official,timely_2h,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s4|official,fa_per_30d,16.72,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,duty60>=0.5|official,detected,4.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,duty60>=0.5|official,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,duty60>=0.5|official,timely_2h,4.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,duty60>=0.5|official,fa_per_30d,2.09,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s0|effective,detected,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s0|effective,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s0|effective,timely_2h,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s0|effective,fa_per_30d,18.18,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s1|effective,detected,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s1|effective,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s1|effective,timely_2h,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s1|effective,fa_per_30d,24.87,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s2|effective,detected,2.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s2|effective,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s2|effective,timely_2h,2.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s2|effective,fa_per_30d,32.6,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,ECOD|effective,detected,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,ECOD|effective,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,ECOD|effective,timely_2h,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,ECOD|effective,fa_per_30d,24.03,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s0|effective,detected,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s0|effective,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s0|effective,timely_2h,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s0|effective,fa_per_30d,18.81,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s1|effective,detected,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s1|effective,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s1|effective,timely_2h,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s1|effective,fa_per_30d,19.23,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s2|effective,detected,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s2|effective,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s2|effective,timely_2h,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s2|effective,fa_per_30d,21.11,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s3|effective,detected,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s3|effective,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s3|effective,timely_2h,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s3|effective,fa_per_30d,17.56,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s4|effective,detected,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s4|effective,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s4|effective,timely_2h,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s4|effective,fa_per_30d,16.72,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,duty60>=0.5|effective,detected,4.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,duty60>=0.5|effective,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,duty60>=0.5|effective,timely_2h,4.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,duty60>=0.5|effective,fa_per_30d,2.09,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,3 seeds,2,AE|official,detected_mean,2.667,"sd={'detected': 0.58, 'fa_fold1': 33.53, 'fa_fold2_4': 1.0, 'lead4_h': 0.32}"
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,3 seeds,2,AE|official,fa_fold1_mean,119.667,"sd={'detected': 0.58, 'fa_fold1': 33.53, 'fa_fold2_4': 1.0, 'lead4_h': 0.32}"
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,3 seeds,2,AE|official,fa_fold2_4_mean,1.0,"sd={'detected': 0.58, 'fa_fold1': 33.53, 'fa_fold2_4': 1.0, 'lead4_h': 0.32}"
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,3 seeds,2,AE|official,lead4_h_mean,1.75,"sd={'detected': 0.58, 'fa_fold1': 33.53, 'fa_fold2_4': 1.0, 'lead4_h': 0.32}"
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,5 seeds,2,IForest|official,detected_mean,3.0,"sd={'detected': 0.0, 'fa_fold1': 8.06, 'fa_fold2_4': 0.89, 'lead4_h': 2.49}"
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,5 seeds,2,IForest|official,fa_fold1_mean,89.0,"sd={'detected': 0.0, 'fa_fold1': 8.06, 'fa_fold2_4': 0.89, 'lead4_h': 2.49}"
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,5 seeds,2,IForest|official,fa_fold2_4_mean,0.4,"sd={'detected': 0.0, 'fa_fold1': 8.06, 'fa_fold2_4': 0.89, 'lead4_h': 2.49}"
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,5 seeds,2,IForest|official,lead4_h_mean,2.746,"sd={'detected': 0.0, 'fa_fold1': 8.06, 'fa_fold2_4': 0.89, 'lead4_h': 2.49}"
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res3h|official,detected_mean,3.0,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res3h|official,pre_onset_mean,1.333,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res3h|official,fa_fold1_mean,103.333,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res3h|official,fa_fold2_4_mean,2.333,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res3h|official,lead4_h_mean,,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,PCA|res3h|official,detected_mean,4.0,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,PCA|res3h|official,pre_onset_mean,3.0,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,PCA|res3h|official,fa_fold1_mean,26.333,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,PCA|res3h|official,fa_fold2_4_mean,62.333,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,PCA|res3h|official,lead4_h_mean,7.927,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res3h|official,detected_mean,4.0,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res3h|official,pre_onset_mean,2.0,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res3h|official,fa_fold1_mean,47.667,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res3h|official,fa_fold2_4_mean,1.333,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res3h|official,lead4_h_mean,0.893,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,AE|res3h|official,detected_mean,4.0,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,AE|res3h|official,pre_onset_mean,3.0,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,AE|res3h|official,fa_fold1_mean,49.333,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,AE|res3h|official,fa_fold2_4_mean,14.0,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,AE|res3h|official,lead4_h_mean,6.183,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,LOF|res3h|official,detected_mean,2.333,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,LOF|res3h|official,pre_onset_mean,0.667,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,LOF|res3h|official,fa_fold1_mean,42.333,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,LOF|res3h|official,fa_fold2_4_mean,18.0,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,LOF|res3h|official,lead4_h_mean,7.98,horizon=3h;drop=['DV_pressure'];smooth=10;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,AE|res3h|default,detected_mean,4.0,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,AE|res3h|default,pre_onset_mean,3.0,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,AE|res3h|default,fa_per_30d_mean,13.237,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,AE|res3h|default,fa_fold1_mean,49.333,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,AE|res3h|default,fa_fold2_4_mean,14.0,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,AE|res3h|tuned,detected_mean,4.0,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,AE|res3h|tuned,pre_onset_mean,3.0,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,AE|res3h|tuned,fa_per_30d_mean,13.027,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,AE|res3h|tuned,fa_fold1_mean,49.333,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,AE|res3h|tuned,fa_fold2_4_mean,13.0,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,IForest|res3h|default,detected_mean,4.0,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,IForest|res3h|default,pre_onset_mean,2.0,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,IForest|res3h|default,fa_per_30d_mean,10.24,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,IForest|res3h|default,fa_fold1_mean,47.667,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,IForest|res3h|default,fa_fold2_4_mean,1.333,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,IForest|res3h|tuned,detected_mean,4.0,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,IForest|res3h|tuned,pre_onset_mean,2.667,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,IForest|res3h|tuned,fa_per_30d_mean,10.8,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,IForest|res3h|tuned,fa_fold1_mean,47.667,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,IForest|res3h|tuned,fa_fold2_4_mean,4.0,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,LOF|res3h|default,detected_mean,2.333,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,LOF|res3h|default,pre_onset_mean,0.667,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,LOF|res3h|default,fa_per_30d_mean,12.61,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,LOF|res3h|default,fa_fold1_mean,42.333,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,LOF|res3h|default,fa_fold2_4_mean,18.0,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,LOF|res3h|tuned,detected_mean,2.667,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,LOF|res3h|tuned,pre_onset_mean,1.333,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,LOF|res3h|tuned,fa_per_30d_mean,12.96,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,LOF|res3h|tuned,fa_fold1_mean,42.333,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,LOF|res3h|tuned,fa_fold2_4_mean,19.667,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,PCA|res3h|default,detected_mean,4.0,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,PCA|res3h|default,pre_onset_mean,3.0,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,PCA|res3h|default,fa_per_30d_mean,18.53,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,PCA|res3h|default,fa_fold1_mean,26.333,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,PCA|res3h|default,fa_fold2_4_mean,62.333,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,PCA|res3h|tuned,detected_mean,4.0,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,PCA|res3h|tuned,pre_onset_mean,2.667,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,PCA|res3h|tuned,fa_per_30d_mean,15.187,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,PCA|res3h|tuned,fa_fold1_mean,26.333,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2c_tune,pooled,0-1-2,2,PCA|res3h|tuned,fa_fold2_4_mean,46.333,"horizon=3h;select=val second halves 1..k;order=ok,detected,pre_onset,fa,default;space={'IForest': ['n200_mauto', 'n200_m1024', 'n200_m4096', 'n100_mauto', 'n100_m1024', 'n100_m4096', 'n400_mauto', 'n400_m1024', 'n400_m4096'], 'AE': ['h16-4-16', 'h8-2-8', 'h16-8-16', 'h32-8-32'], 'LOF': ['k20', 'k10', 'k50', 'k100'], 'PCA': ['v0.95', 'v0.8', 'v0.9', 'v0.99']}"
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res3h|official,detected_mean,3.333,horizon=3h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res3h|official,pre_onset_mean,1.667,horizon=3h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res3h|official,fa_fold1_mean,103.333,horizon=3h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res3h|official,fa_fold2_4_mean,1.667,horizon=3h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res3h|official,lead4_h_mean,0.03,horizon=3h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,PCA|res3h|official,detected_mean,4.0,horizon=3h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,PCA|res3h|official,pre_onset_mean,1.333,horizon=3h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,PCA|res3h|official,fa_fold1_mean,26.333,horizon=3h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,PCA|res3h|official,fa_fold2_4_mean,33.333,horizon=3h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,PCA|res3h|official,lead4_h_mean,7.927,horizon=3h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res3h|official,detected_mean,4.0,horizon=3h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res3h|official,pre_onset_mean,2.667,horizon=3h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res3h|official,fa_fold1_mean,47.667,horizon=3h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res3h|official,fa_fold2_4_mean,5.0,horizon=3h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res3h|official,lead4_h_mean,6.8,horizon=3h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,AE|res3h|official,detected_mean,3.667,horizon=3h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,AE|res3h|official,pre_onset_mean,1.667,horizon=3h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,AE|res3h|official,fa_fold1_mean,49.333,horizon=3h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,AE|res3h|official,fa_fold2_4_mean,15.0,horizon=3h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,AE|res3h|official,lead4_h_mean,7.907,horizon=3h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,LOF|res3h|official,detected_mean,3.0,horizon=3h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,LOF|res3h|official,pre_onset_mean,0.333,horizon=3h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,LOF|res3h|official,fa_fold1_mean,42.333,horizon=3h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,LOF|res3h|official,fa_fold2_4_mean,13.333,horizon=3h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,LOF|res3h|official,lead4_h_mean,8.0,horizon=3h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s0|official,detected,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s0|official,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s0|official,timely_2h,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s0|official,fa_per_30d,18.18,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s1|official,detected,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s1|official,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s1|official,timely_2h,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s1|official,fa_per_30d,24.87,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s2|official,detected,2.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s2|official,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s2|official,timely_2h,2.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s2|official,fa_per_30d,32.6,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,ECOD|official,detected,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,ECOD|official,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,ECOD|official,timely_2h,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,ECOD|official,fa_per_30d,24.03,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s0|official,detected,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s0|official,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s0|official,timely_2h,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s0|official,fa_per_30d,18.81,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s1|official,detected,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s1|official,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s1|official,timely_2h,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s1|official,fa_per_30d,19.23,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s2|official,detected,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s2|official,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s2|official,timely_2h,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s2|official,fa_per_30d,21.11,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s3|official,detected,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s3|official,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s3|official,timely_2h,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s3|official,fa_per_30d,17.56,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s4|official,detected,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s4|official,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s4|official,timely_2h,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s4|official,fa_per_30d,16.72,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,LOF_s0|official,detected,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,LOF_s0|official,pre_onset,0.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,LOF_s0|official,timely_2h,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,LOF_s0|official,fa_per_30d,28.01,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,LOF_s1|official,detected,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,LOF_s1|official,pre_onset,0.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,LOF_s1|official,timely_2h,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,LOF_s1|official,fa_per_30d,28.01,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,LOF_s2|official,detected,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,LOF_s2|official,pre_onset,0.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,LOF_s2|official,timely_2h,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,LOF_s2|official,fa_per_30d,28.01,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,PCA|official,detected,2.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,PCA|official,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,PCA|official,timely_2h,2.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,PCA|official,fa_per_30d,12.12,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,duty60>=0.5|official,detected,4.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,duty60>=0.5|official,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,duty60>=0.5|official,timely_2h,4.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,duty60>=0.5|official,fa_per_30d,2.09,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s0|effective,detected,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s0|effective,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s0|effective,timely_2h,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s0|effective,fa_per_30d,18.18,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s1|effective,detected,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s1|effective,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s1|effective,timely_2h,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s1|effective,fa_per_30d,24.87,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s2|effective,detected,2.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s2|effective,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s2|effective,timely_2h,2.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,AE_s2|effective,fa_per_30d,32.6,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,ECOD|effective,detected,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,ECOD|effective,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,ECOD|effective,timely_2h,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,ECOD|effective,fa_per_30d,24.03,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s0|effective,detected,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s0|effective,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s0|effective,timely_2h,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s0|effective,fa_per_30d,18.81,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s1|effective,detected,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s1|effective,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s1|effective,timely_2h,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s1|effective,fa_per_30d,19.23,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s2|effective,detected,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s2|effective,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s2|effective,timely_2h,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s2|effective,fa_per_30d,21.11,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s3|effective,detected,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s3|effective,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s3|effective,timely_2h,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s3|effective,fa_per_30d,17.56,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s4|effective,detected,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s4|effective,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s4|effective,timely_2h,3.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,IForest_s4|effective,fa_per_30d,16.72,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,LOF_s0|effective,detected,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,LOF_s0|effective,pre_onset,0.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,LOF_s0|effective,timely_2h,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,LOF_s0|effective,fa_per_30d,28.01,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,LOF_s1|effective,detected,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,LOF_s1|effective,pre_onset,0.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,LOF_s1|effective,timely_2h,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,LOF_s1|effective,fa_per_30d,28.01,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,LOF_s2|effective,detected,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,LOF_s2|effective,pre_onset,0.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,LOF_s2|effective,timely_2h,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,LOF_s2|effective,fa_per_30d,28.01,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,PCA|effective,detected,2.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,PCA|effective,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,PCA|effective,timely_2h,2.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,PCA|effective,fa_per_30d,12.12,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,duty60>=0.5|effective,detected,4.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,duty60>=0.5|effective,pre_onset,1.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,duty60>=0.5|effective,timely_2h,4.0,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,0,2,duty60>=0.5|effective,fa_per_30d,2.09,smooth=10;fa_budget=1.0;grid=0.5-32;expanding_window
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,3 seeds,2,AE|official,detected_mean,2.667,"sd={'detected': 0.58, 'fa_fold1': 33.53, 'fa_fold2_4': 1.0, 'lead4_h': 0.32}"
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,3 seeds,2,AE|official,fa_fold1_mean,119.667,"sd={'detected': 0.58, 'fa_fold1': 33.53, 'fa_fold2_4': 1.0, 'lead4_h': 0.32}"
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,3 seeds,2,AE|official,fa_fold2_4_mean,1.0,"sd={'detected': 0.58, 'fa_fold1': 33.53, 'fa_fold2_4': 1.0, 'lead4_h': 0.32}"
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,3 seeds,2,AE|official,lead4_h_mean,1.75,"sd={'detected': 0.58, 'fa_fold1': 33.53, 'fa_fold2_4': 1.0, 'lead4_h': 0.32}"
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,5 seeds,2,IForest|official,detected_mean,3.0,"sd={'detected': 0.0, 'fa_fold1': 8.06, 'fa_fold2_4': 0.89, 'lead4_h': 2.49}"
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,5 seeds,2,IForest|official,fa_fold1_mean,89.0,"sd={'detected': 0.0, 'fa_fold1': 8.06, 'fa_fold2_4': 0.89, 'lead4_h': 2.49}"
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,5 seeds,2,IForest|official,fa_fold2_4_mean,0.4,"sd={'detected': 0.0, 'fa_fold1': 8.06, 'fa_fold2_4': 0.89, 'lead4_h': 2.49}"
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,5 seeds,2,IForest|official,lead4_h_mean,2.746,"sd={'detected': 0.0, 'fa_fold1': 8.06, 'fa_fold2_4': 0.89, 'lead4_h': 2.49}"
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,3 seeds,2,LOF|official,detected_mean,1.0,"sd={'detected': 0.0, 'fa_fold1': 0.0, 'fa_fold2_4': 0.0, 'lead4_h': nan}"
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,3 seeds,2,LOF|official,fa_fold1_mean,134.0,"sd={'detected': 0.0, 'fa_fold1': 0.0, 'fa_fold2_4': 0.0, 'lead4_h': nan}"
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,3 seeds,2,LOF|official,fa_fold2_4_mean,0.0,"sd={'detected': 0.0, 'fa_fold1': 0.0, 'fa_fold2_4': 0.0, 'lead4_h': nan}"
+2026-12-21,6df3b8d-dirty,w3_t2b_cycle,pooled,3 seeds,2,LOF|official,lead4_h_mean,,"sd={'detected': 0.0, 'fa_fold1': 0.0, 'fa_fold2_4': 0.0, 'lead4_h': nan}"
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res1h|official,detected_mean,1.667,horizon=1h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res1h|official,pre_onset_mean,0.333,horizon=1h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res1h|official,fa_fold1_mean,78.333,horizon=1h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res1h|official,fa_fold2_4_mean,0.333,horizon=1h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res1h|official,lead4_h_mean,,horizon=1h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,PCA|res1h|official,detected_mean,2.667,horizon=1h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,PCA|res1h|official,pre_onset_mean,1.667,horizon=1h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,PCA|res1h|official,fa_fold1_mean,14.667,horizon=1h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,PCA|res1h|official,fa_fold2_4_mean,0.0,horizon=1h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,PCA|res1h|official,lead4_h_mean,,horizon=1h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res1h|official,detected_mean,3.333,horizon=1h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res1h|official,pre_onset_mean,1.333,horizon=1h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res1h|official,fa_fold1_mean,47.333,horizon=1h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res1h|official,fa_fold2_4_mean,0.667,horizon=1h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res1h|official,lead4_h_mean,3.28,horizon=1h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,AE|res1h|official,detected_mean,3.667,horizon=1h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,AE|res1h|official,pre_onset_mean,2.333,horizon=1h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,AE|res1h|official,fa_fold1_mean,79.333,horizon=1h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,AE|res1h|official,fa_fold2_4_mean,24.0,horizon=1h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,AE|res1h|official,lead4_h_mean,10.0,horizon=1h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,LOF|res1h|official,detected_mean,1.333,horizon=1h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,LOF|res1h|official,pre_onset_mean,0.0,horizon=1h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,LOF|res1h|official,fa_fold1_mean,55.0,horizon=1h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,LOF|res1h|official,fa_fold2_4_mean,4.333,horizon=1h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,LOF|res1h|official,lead4_h_mean,,horizon=1h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res1h|official,detected_mean,1.333,horizon=1h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res1h|official,pre_onset_mean,0.0,horizon=1h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res1h|official,fa_fold1_mean,78.333,horizon=1h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res1h|official,fa_fold2_4_mean,0.0,horizon=1h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res1h|official,lead4_h_mean,,horizon=1h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,PCA|res1h|official,detected_mean,3.333,horizon=1h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,PCA|res1h|official,pre_onset_mean,1.0,horizon=1h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,PCA|res1h|official,fa_fold1_mean,14.667,horizon=1h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,PCA|res1h|official,fa_fold2_4_mean,2.0,horizon=1h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,PCA|res1h|official,lead4_h_mean,8.84,horizon=1h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res1h|official,detected_mean,1.0,horizon=1h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res1h|official,pre_onset_mean,0.0,horizon=1h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res1h|official,fa_fold1_mean,47.333,horizon=1h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res1h|official,fa_fold2_4_mean,0.0,horizon=1h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res1h|official,lead4_h_mean,,horizon=1h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,AE|res1h|official,detected_mean,3.333,horizon=1h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,AE|res1h|official,pre_onset_mean,2.0,horizon=1h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,AE|res1h|official,fa_fold1_mean,79.333,horizon=1h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,AE|res1h|official,fa_fold2_4_mean,2.0,horizon=1h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,AE|res1h|official,lead4_h_mean,10.0,horizon=1h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,LOF|res1h|official,detected_mean,2.0,horizon=1h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,LOF|res1h|official,pre_onset_mean,0.333,horizon=1h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,LOF|res1h|official,fa_fold1_mean,55.0,horizon=1h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,LOF|res1h|official,fa_fold2_4_mean,0.0,horizon=1h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,LOF|res1h|official,lead4_h_mean,3.9,horizon=1h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res6h|official,detected_mean,3.333,horizon=6h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res6h|official,pre_onset_mean,0.667,horizon=6h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res6h|official,fa_fold1_mean,73.0,horizon=6h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res6h|official,fa_fold2_4_mean,6.0,horizon=6h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res6h|official,lead4_h_mean,-0.1,horizon=6h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,PCA|res6h|official,detected_mean,4.0,horizon=6h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,PCA|res6h|official,pre_onset_mean,2.0,horizon=6h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,PCA|res6h|official,fa_fold1_mean,24.667,horizon=6h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,PCA|res6h|official,fa_fold2_4_mean,13.333,horizon=6h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,PCA|res6h|official,lead4_h_mean,1.563,horizon=6h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res6h|official,detected_mean,3.0,horizon=6h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res6h|official,pre_onset_mean,1.333,horizon=6h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res6h|official,fa_fold1_mean,48.333,horizon=6h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res6h|official,fa_fold2_4_mean,2.0,horizon=6h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res6h|official,lead4_h_mean,1.15,horizon=6h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,AE|res6h|official,detected_mean,3.333,horizon=6h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,AE|res6h|official,pre_onset_mean,2.667,horizon=6h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,AE|res6h|official,fa_fold1_mean,15.0,horizon=6h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,AE|res6h|official,fa_fold2_4_mean,21.333,horizon=6h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,AE|res6h|official,lead4_h_mean,3.6,horizon=6h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,LOF|res6h|official,detected_mean,1.667,horizon=6h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,LOF|res6h|official,pre_onset_mean,0.667,horizon=6h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,LOF|res6h|official,fa_fold1_mean,46.0,horizon=6h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,LOF|res6h|official,fa_fold2_4_mean,12.0,horizon=6h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,LOF|res6h|official,lead4_h_mean,,horizon=6h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res6h|official,detected_mean,3.667,horizon=6h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res6h|official,pre_onset_mean,1.667,horizon=6h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res6h|official,fa_fold1_mean,73.0,horizon=6h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res6h|official,fa_fold2_4_mean,3.667,horizon=6h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,ECOD|res6h|official,lead4_h_mean,0.027,horizon=6h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,PCA|res6h|official,detected_mean,4.0,horizon=6h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,PCA|res6h|official,pre_onset_mean,1.667,horizon=6h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,PCA|res6h|official,fa_fold1_mean,24.667,horizon=6h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,PCA|res6h|official,fa_fold2_4_mean,21.333,horizon=6h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,PCA|res6h|official,lead4_h_mean,4.4,horizon=6h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res6h|official,detected_mean,2.0,horizon=6h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res6h|official,pre_onset_mean,1.0,horizon=6h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res6h|official,fa_fold1_mean,48.333,horizon=6h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res6h|official,fa_fold2_4_mean,0.667,horizon=6h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,IForest|res6h|official,lead4_h_mean,4.93,horizon=6h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,AE|res6h|official,detected_mean,3.0,horizon=6h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,AE|res6h|official,pre_onset_mean,1.333,horizon=6h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,AE|res6h|official,fa_fold1_mean,15.0,horizon=6h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,AE|res6h|official,fa_fold2_4_mean,17.667,horizon=6h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,AE|res6h|official,lead4_h_mean,3.49,horizon=6h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,LOF|res6h|official,detected_mean,2.333,horizon=6h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,LOF|res6h|official,pre_onset_mean,0.333,horizon=6h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,LOF|res6h|official,fa_fold1_mean,46.0,horizon=6h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,LOF|res6h|official,fa_fold2_4_mean,32.0,horizon=6h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2a_residual,pooled,0-1-2,2,LOF|res6h|official,lead4_h_mean,1.34,horizon=6h;drop=['DV_pressure'];smooth=10;fit=expanding val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,0,2,LightGBM_res1h|official,detected,1.0,"horizon=1h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,0,2,LightGBM_res1h|official,pre_onset,1.0,"horizon=1h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,0,2,LightGBM_res1h|official,fa_per_30d,22.6,"horizon=1h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,1,2,LightGBM_res1h|official,detected,1.0,"horizon=1h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,1,2,LightGBM_res1h|official,pre_onset,1.0,"horizon=1h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,1,2,LightGBM_res1h|official,fa_per_30d,33.75,"horizon=1h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,2,2,LightGBM_res1h|official,detected,2.0,"horizon=1h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,2,2,LightGBM_res1h|official,pre_onset,2.0,"horizon=1h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,2,2,LightGBM_res1h|official,fa_per_30d,31.11,"horizon=1h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,0,2,XGBOD_res1h|official,detected,1.0,"horizon=1h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,0,2,XGBOD_res1h|official,pre_onset,1.0,"horizon=1h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,0,2,XGBOD_res1h|official,fa_per_30d,22.89,"horizon=1h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,1,2,XGBOD_res1h|official,detected,1.0,"horizon=1h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,1,2,XGBOD_res1h|official,pre_onset,1.0,"horizon=1h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,1,2,XGBOD_res1h|official,fa_per_30d,32.87,"horizon=1h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,2,2,XGBOD_res1h|official,detected,2.0,"horizon=1h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,2,2,XGBOD_res1h|official,pre_onset,2.0,"horizon=1h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,2,2,XGBOD_res1h|official,fa_per_30d,30.23,"horizon=1h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,0,2,LightGBM_res3h|official,detected,2.0,"horizon=3h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,0,2,LightGBM_res3h|official,pre_onset,2.0,"horizon=3h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,0,2,LightGBM_res3h|official,fa_per_30d,23.18,"horizon=3h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,1,2,LightGBM_res3h|official,detected,2.0,"horizon=3h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,1,2,LightGBM_res3h|official,pre_onset,2.0,"horizon=3h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,1,2,LightGBM_res3h|official,fa_per_30d,36.68,"horizon=3h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,2,2,LightGBM_res3h|official,detected,1.0,"horizon=3h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,2,2,LightGBM_res3h|official,pre_onset,1.0,"horizon=3h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,2,2,LightGBM_res3h|official,fa_per_30d,33.46,"horizon=3h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,0,2,XGBOD_res3h|official,detected,3.0,"horizon=3h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,0,2,XGBOD_res3h|official,pre_onset,2.0,"horizon=3h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,0,2,XGBOD_res3h|official,fa_per_30d,28.76,"horizon=3h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,1,2,XGBOD_res3h|official,detected,3.0,"horizon=3h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,1,2,XGBOD_res3h|official,pre_onset,2.0,"horizon=3h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,1,2,XGBOD_res3h|official,fa_per_30d,34.92,"horizon=3h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,2,2,XGBOD_res3h|official,detected,1.0,"horizon=3h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,2,2,XGBOD_res3h|official,pre_onset,1.0,"horizon=3h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,2,2,XGBOD_res3h|official,fa_per_30d,30.52,"horizon=3h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,0,2,LightGBM_res6h|official,detected,2.0,"horizon=6h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,0,2,LightGBM_res6h|official,pre_onset,1.0,"horizon=6h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,0,2,LightGBM_res6h|official,fa_per_30d,25.83,"horizon=6h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,1,2,LightGBM_res6h|official,detected,2.0,"horizon=6h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,1,2,LightGBM_res6h|official,pre_onset,1.0,"horizon=6h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,1,2,LightGBM_res6h|official,fa_per_30d,30.52,"horizon=6h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,2,2,LightGBM_res6h|official,detected,2.0,"horizon=6h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,2,2,LightGBM_res6h|official,pre_onset,2.0,"horizon=6h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,2,2,LightGBM_res6h|official,fa_per_30d,27.0,"horizon=6h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,0,2,XGBOD_res6h|official,detected,2.0,"horizon=6h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,0,2,XGBOD_res6h|official,pre_onset,2.0,"horizon=6h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,0,2,XGBOD_res6h|official,fa_per_30d,34.04,"horizon=6h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,1,2,XGBOD_res6h|official,detected,2.0,"horizon=6h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,1,2,XGBOD_res6h|official,pre_onset,2.0,"horizon=6h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,1,2,XGBOD_res6h|official,fa_per_30d,28.47,"horizon=6h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,2,2,XGBOD_res6h|official,detected,1.0,"horizon=6h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,2,2,XGBOD_res6h|official,pre_onset,1.0,"horizon=6h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t2d_supervised,pooled 2-4,2,2,XGBOD_res6h|official,fa_per_30d,32.28,"horizon=6h;label=[s-6h,e];prob>=0.5;smooth=10;folds 2-4"
+2026-12-21,6df3b8d-dirty,w3_t7_cycle,1,0,1,LightGBM-cycle,skill_MAE_vs_persist_1h,-0.3455,"features=CYCLE;inputs=lags 30/60/120, means 60/240, time of day;objective=l1"
+2026-12-21,6df3b8d-dirty,w3_t7_cycle,1,0,1,LightGBM-cycle,skill_MAE_vs_persist_3h,-0.2093,"features=CYCLE;inputs=lags 30/60/120, means 60/240, time of day;objective=l1"
+2026-12-21,6df3b8d-dirty,w3_t7_cycle,1,0,1,LightGBM-cycle,skill_MAE_vs_persist_6h,-0.1541,"features=CYCLE;inputs=lags 30/60/120, means 60/240, time of day;objective=l1"
+2026-12-21,6df3b8d-dirty,w3_t7_cycle,2,0,1,LightGBM-cycle,skill_MAE_vs_persist_1h,0.1898,"features=CYCLE;inputs=lags 30/60/120, means 60/240, time of day;objective=l1"
+2026-12-21,6df3b8d-dirty,w3_t7_cycle,2,0,1,LightGBM-cycle,skill_MAE_vs_persist_3h,0.1477,"features=CYCLE;inputs=lags 30/60/120, means 60/240, time of day;objective=l1"
+2026-12-21,6df3b8d-dirty,w3_t7_cycle,2,0,1,LightGBM-cycle,skill_MAE_vs_persist_6h,0.1057,"features=CYCLE;inputs=lags 30/60/120, means 60/240, time of day;objective=l1"
+2026-12-21,6df3b8d-dirty,w3_t7_cycle,3,0,1,LightGBM-cycle,skill_MAE_vs_persist_1h,0.23,"features=CYCLE;inputs=lags 30/60/120, means 60/240, time of day;objective=l1"
+2026-12-21,6df3b8d-dirty,w3_t7_cycle,3,0,1,LightGBM-cycle,skill_MAE_vs_persist_3h,0.143,"features=CYCLE;inputs=lags 30/60/120, means 60/240, time of day;objective=l1"
+2026-12-21,6df3b8d-dirty,w3_t7_cycle,3,0,1,LightGBM-cycle,skill_MAE_vs_persist_6h,0.2619,"features=CYCLE;inputs=lags 30/60/120, means 60/240, time of day;objective=l1"
+2026-12-21,6df3b8d-dirty,w3_t7_cycle,4,0,1,LightGBM-cycle,skill_MAE_vs_persist_1h,0.1313,"features=CYCLE;inputs=lags 30/60/120, means 60/240, time of day;objective=l1"
+2026-12-21,6df3b8d-dirty,w3_t7_cycle,4,0,1,LightGBM-cycle,skill_MAE_vs_persist_3h,0.0909,"features=CYCLE;inputs=lags 30/60/120, means 60/240, time of day;objective=l1"
+2026-12-21,6df3b8d-dirty,w3_t7_cycle,4,0,1,LightGBM-cycle,skill_MAE_vs_persist_6h,0.1397,"features=CYCLE;inputs=lags 30/60/120, means 60/240, time of day;objective=l1"
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,ECOD_cyc1h|official,detected,2.0,horizon=1h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,ECOD_cyc1h|official,pre_onset,1.0,horizon=1h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,ECOD_cyc1h|official,fa_per_30d,28.21,horizon=1h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,IForest_cyc1h_s0|official,detected,1.0,horizon=1h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,IForest_cyc1h_s0|official,pre_onset,1.0,horizon=1h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,IForest_cyc1h_s0|official,fa_per_30d,11.08,horizon=1h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,IForest_cyc1h_s1|official,detected,1.0,horizon=1h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,IForest_cyc1h_s1|official,pre_onset,1.0,horizon=1h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,IForest_cyc1h_s1|official,fa_per_30d,12.54,horizon=1h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,IForest_cyc1h_s2|official,detected,1.0,horizon=1h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,IForest_cyc1h_s2|official,pre_onset,1.0,horizon=1h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,IForest_cyc1h_s2|official,fa_per_30d,11.29,horizon=1h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,PCA_cyc1h|official,detected,3.0,horizon=1h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,PCA_cyc1h|official,pre_onset,1.0,horizon=1h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,PCA_cyc1h|official,fa_per_30d,26.33,horizon=1h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,duty60>=0.5|official,detected,4.0,horizon=1h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,duty60>=0.5|official,pre_onset,1.0,horizon=1h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,duty60>=0.5|official,fa_per_30d,2.09,horizon=1h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,ECOD_cyc3h|official,detected,3.0,horizon=3h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,ECOD_cyc3h|official,pre_onset,1.0,horizon=3h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,ECOD_cyc3h|official,fa_per_30d,34.69,horizon=3h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,IForest_cyc3h_s0|official,detected,2.0,horizon=3h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,IForest_cyc3h_s0|official,pre_onset,1.0,horizon=3h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,IForest_cyc3h_s0|official,fa_per_30d,9.2,horizon=3h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,IForest_cyc3h_s1|official,detected,2.0,horizon=3h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,IForest_cyc3h_s1|official,pre_onset,1.0,horizon=3h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,IForest_cyc3h_s1|official,fa_per_30d,17.14,horizon=3h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,IForest_cyc3h_s2|official,detected,1.0,horizon=3h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,IForest_cyc3h_s2|official,pre_onset,1.0,horizon=3h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,IForest_cyc3h_s2|official,fa_per_30d,11.08,horizon=3h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,PCA_cyc3h|official,detected,3.0,horizon=3h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,PCA_cyc3h|official,pre_onset,1.0,horizon=3h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,PCA_cyc3h|official,fa_per_30d,14.42,horizon=3h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,duty60>=0.5|official,detected,4.0,horizon=3h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,duty60>=0.5|official,pre_onset,1.0,horizon=3h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,duty60>=0.5|official,fa_per_30d,2.09,horizon=3h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,ECOD_cyc6h|official,detected,2.0,horizon=6h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,ECOD_cyc6h|official,pre_onset,1.0,horizon=6h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,ECOD_cyc6h|official,fa_per_30d,27.59,horizon=6h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,IForest_cyc6h_s0|official,detected,1.0,horizon=6h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,IForest_cyc6h_s0|official,pre_onset,1.0,horizon=6h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,IForest_cyc6h_s0|official,fa_per_30d,12.12,horizon=6h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,IForest_cyc6h_s1|official,detected,2.0,horizon=6h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,IForest_cyc6h_s1|official,pre_onset,1.0,horizon=6h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,IForest_cyc6h_s1|official,fa_per_30d,14.21,horizon=6h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,IForest_cyc6h_s2|official,detected,1.0,horizon=6h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,IForest_cyc6h_s2|official,pre_onset,1.0,horizon=6h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,IForest_cyc6h_s2|official,fa_per_30d,12.75,horizon=6h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,PCA_cyc6h|official,detected,3.0,horizon=6h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,PCA_cyc6h|official,pre_onset,1.0,horizon=6h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,PCA_cyc6h|official,fa_per_30d,21.53,horizon=6h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,duty60>=0.5|official,detected,4.0,horizon=6h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,duty60>=0.5|official,pre_onset,1.0,horizon=6h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t7_cycle_detect,pooled,0,2,duty60>=0.5|official,fa_per_30d,2.09,horizon=6h;fit=val first half;thr=val second halves 1..k
+2026-12-21,6df3b8d-dirty,w3_t6_lgbm,1,0,1,LightGBM,skill_MAE_vs_persist_1h,0.1391,"window=120;stride=5;lags=(10, 30, 60);objective=l1;early_stop=val"
+2026-12-21,6df3b8d-dirty,w3_t6_lgbm,1,0,1,LightGBM,skill_MAE_vs_persist_3h,0.1613,"window=120;stride=5;lags=(10, 30, 60);objective=l1;early_stop=val"
+2026-12-21,6df3b8d-dirty,w3_t6_lgbm,1,0,1,LightGBM,skill_MAE_vs_persist_6h,0.207,"window=120;stride=5;lags=(10, 30, 60);objective=l1;early_stop=val"
+2026-12-21,6df3b8d-dirty,w3_t6_lgbm,2,0,1,LightGBM,skill_MAE_vs_persist_1h,0.3767,"window=120;stride=5;lags=(10, 30, 60);objective=l1;early_stop=val"
+2026-12-21,6df3b8d-dirty,w3_t6_lgbm,2,0,1,LightGBM,skill_MAE_vs_persist_3h,0.3528,"window=120;stride=5;lags=(10, 30, 60);objective=l1;early_stop=val"
+2026-12-21,6df3b8d-dirty,w3_t6_lgbm,2,0,1,LightGBM,skill_MAE_vs_persist_6h,0.2997,"window=120;stride=5;lags=(10, 30, 60);objective=l1;early_stop=val"
+2026-12-21,6df3b8d-dirty,w3_t6_lgbm,3,0,1,LightGBM,skill_MAE_vs_persist_1h,0.3736,"window=120;stride=5;lags=(10, 30, 60);objective=l1;early_stop=val"
+2026-12-21,6df3b8d-dirty,w3_t6_lgbm,3,0,1,LightGBM,skill_MAE_vs_persist_3h,0.3341,"window=120;stride=5;lags=(10, 30, 60);objective=l1;early_stop=val"
+2026-12-21,6df3b8d-dirty,w3_t6_lgbm,3,0,1,LightGBM,skill_MAE_vs_persist_6h,0.3925,"window=120;stride=5;lags=(10, 30, 60);objective=l1;early_stop=val"
+2026-12-21,6df3b8d-dirty,w3_t6_lgbm,4,0,1,LightGBM,skill_MAE_vs_persist_1h,0.3072,"window=120;stride=5;lags=(10, 30, 60);objective=l1;early_stop=val"
+2026-12-21,6df3b8d-dirty,w3_t6_lgbm,4,0,1,LightGBM,skill_MAE_vs_persist_3h,0.2964,"window=120;stride=5;lags=(10, 30, 60);objective=l1;early_stop=val"
+2026-12-21,6df3b8d-dirty,w3_t6_lgbm,4,0,1,LightGBM,skill_MAE_vs_persist_6h,0.291,"window=120;stride=5;lags=(10, 30, 60);objective=l1;early_stop=val"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,1,0,1,CNN-LSTM,skill_MAE_vs_persist_1h,-0.0306,"epochs=139;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,1,0,1,CNN-LSTM,skill_MAE_vs_persist_3h,0.045,"epochs=139;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,1,0,1,CNN-LSTM,skill_MAE_vs_persist_6h,0.0666,"epochs=139;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,1,1,1,CNN-LSTM,skill_MAE_vs_persist_1h,0.0237,"epochs=121;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,1,1,1,CNN-LSTM,skill_MAE_vs_persist_3h,0.0832,"epochs=121;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,1,1,1,CNN-LSTM,skill_MAE_vs_persist_6h,0.1088,"epochs=121;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,1,2,1,CNN-LSTM,skill_MAE_vs_persist_1h,-0.0089,"epochs=249;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,1,2,1,CNN-LSTM,skill_MAE_vs_persist_3h,0.0324,"epochs=249;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,1,2,1,CNN-LSTM,skill_MAE_vs_persist_6h,0.0812,"epochs=249;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,2,0,1,CNN-LSTM,skill_MAE_vs_persist_1h,0.3496,"epochs=82;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,2,0,1,CNN-LSTM,skill_MAE_vs_persist_3h,0.3461,"epochs=82;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,2,0,1,CNN-LSTM,skill_MAE_vs_persist_6h,0.3007,"epochs=82;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,2,1,1,CNN-LSTM,skill_MAE_vs_persist_1h,0.3427,"epochs=76;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,2,1,1,CNN-LSTM,skill_MAE_vs_persist_3h,0.3566,"epochs=76;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,2,1,1,CNN-LSTM,skill_MAE_vs_persist_6h,0.2965,"epochs=76;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,2,2,1,CNN-LSTM,skill_MAE_vs_persist_1h,0.3389,"epochs=91;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,2,2,1,CNN-LSTM,skill_MAE_vs_persist_3h,0.349,"epochs=91;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,2,2,1,CNN-LSTM,skill_MAE_vs_persist_6h,0.2926,"epochs=91;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,3,0,1,CNN-LSTM,skill_MAE_vs_persist_1h,0.3899,"epochs=68;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,3,0,1,CNN-LSTM,skill_MAE_vs_persist_3h,0.3412,"epochs=68;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,3,0,1,CNN-LSTM,skill_MAE_vs_persist_6h,0.375,"epochs=68;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,3,1,1,CNN-LSTM,skill_MAE_vs_persist_1h,0.3904,"epochs=53;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,3,1,1,CNN-LSTM,skill_MAE_vs_persist_3h,0.3441,"epochs=53;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,3,1,1,CNN-LSTM,skill_MAE_vs_persist_6h,0.367,"epochs=53;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,3,2,1,CNN-LSTM,skill_MAE_vs_persist_1h,0.4068,"epochs=83;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,3,2,1,CNN-LSTM,skill_MAE_vs_persist_3h,0.3453,"epochs=83;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,3,2,1,CNN-LSTM,skill_MAE_vs_persist_6h,0.3663,"epochs=83;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,4,0,1,CNN-LSTM,skill_MAE_vs_persist_1h,0.2482,"epochs=113;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,4,0,1,CNN-LSTM,skill_MAE_vs_persist_3h,0.2746,"epochs=113;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,4,0,1,CNN-LSTM,skill_MAE_vs_persist_6h,0.2845,"epochs=113;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,4,1,1,CNN-LSTM,skill_MAE_vs_persist_1h,0.275,"epochs=64;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,4,1,1,CNN-LSTM,skill_MAE_vs_persist_3h,0.2932,"epochs=64;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,4,1,1,CNN-LSTM,skill_MAE_vs_persist_6h,0.2897,"epochs=64;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,4,2,1,CNN-LSTM,skill_MAE_vs_persist_1h,0.263,"epochs=73;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,4,2,1,CNN-LSTM,skill_MAE_vs_persist_3h,0.2727,"epochs=73;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+2026-12-22,6df3b8d-dirty,w3_t6_stage1_w60_e300p30,4,2,1,CNN-LSTM,skill_MAE_vs_persist_6h,0.2828,"epochs=73;stride=5;lr=0.001;y_scaler=quantile;window=60;step=1;max_epochs=300;patience=30;frozen_removed;hw=AMD64/AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"

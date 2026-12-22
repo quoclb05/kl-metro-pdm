@@ -1,0 +1,2 @@
+Hình. Đường cong loss của giai đoạn 1 (CNN-LSTM, cửa sổ 120 phút, lr 1e-3) theo fold và seed. Nét liền: validation; nét đứt: huấn luyện; chấm: epoch có val_loss nhỏ nhất. Dừng sớm sau 15 epoch không cải thiện; chưa dừng sớm = chưa hội tụ trong giới hạn epoch.
+Nguồn: tác giả tính từ MetroPT-3 (Davari et al., 2023). Script: scripts/w3_t6_convergence.py

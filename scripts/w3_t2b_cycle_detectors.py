@@ -25,13 +25,15 @@ from src.data.load import find_frozen, load_metropt3  # noqa: E402
 from src.log import log_runs  # noqa: E402
 from src.eval.events import (evaluate_events, in_intervals, masked_intervals,  # noqa: E402
                              merge_intervals, pooled_fa_rate, to_intervals)
-from src.models.detectors import ECOD, IForest, calibrator, pick_threshold  # noqa: E402
+from src.models.detectors import AE, ECOD, LOF, PCA, IForest, calibrator, pick_threshold  # noqa: E402
 
 SMOOTH = 10        # minutes, rolling median of the score (preset, not tuned)
 FA_BUDGET = 1.0    # max false alarms per 30 days on validation
 GRID = [0.5, 0.75, 1, 1.25, 1.5, 2, 3, 4, 6, 8, 12, 16, 24, 32]
 SEEDS = [0, 1, 2, 3, 4]   # IForest is stochastic: report spread over seeds
-DETECTORS = {"ECOD": ECOD, **{f"IForest_s{k}": partial(IForest, seed=k) for k in SEEDS}}
+DETECTORS = {"ECOD": ECOD, "PCA": PCA, **{f"IForest_s{k}": partial(IForest, seed=k) for k in SEEDS},
+             **{f"AE_s{k}": partial(AE, seed=k) for k in SEEDS[:3]},
+             **{f"LOF_s{k}": partial(LOF, seed=k) for k in SEEDS[:3]}}
 
 
 def fold_scores(Det, f, ok, folds):
@@ -88,10 +90,10 @@ def log_pooled(tab, config, notes):
 
 
 def seed_spread(tab, eps, folds):
-    """Per IForest seed: detections, FA in fold 1 vs 2-4, and lead of the first #4 episode (official times)."""
+    """Per stochastic detector and seed: detections, FA in fold 1 vs 2-4, lead of the first #4 episode."""
     s4 = OFFICIAL.set_index("id").loc[4, "start"]
     rows = []
-    for name in [d for d in DETECTORS if d.startswith("IForest")]:
+    for name in [d for d in DETECTORS if "_s" in d]:
         t = tab[(tab.events_def == "official") & (tab.detector == name)]
         f = t[t.fold != "pooled"].astype({"fold": int})
         e4 = eps[(eps.detector == name) & (eps.fold == folds.index[-1]) & ~eps.is_fa]
@@ -152,11 +154,14 @@ def main():
     eps = pd.concat(eps, ignore_index=True)
     eps.to_csv(out / "t2b_episodes.csv", index=False)
     spread = seed_spread(tab, eps, folds)
-    spread.to_csv(out / "t2b_iforest_seeds.csv", index=False)
-    stats = spread.drop(columns="detector").agg(["mean", "std", "min", "max"]).round(2)
-    log_runs([dict(fold="pooled", seed="0-4", stage=2, model="IForest|official", metric_main=f"{c}_mean",
-                   value=stats.loc["mean", c]) for c in stats.columns], "w3_t2b_cycle",
-             f"iforest seeds={SEEDS};sd={stats.loc['std'].to_dict()}")
+    spread.to_csv(out / "t2b_seeds.csv", index=False)
+    spread["family"] = spread.detector.str.split("_s").str[0]
+    stats = spread.drop(columns="detector").groupby("family").agg(["mean", "std", "min", "max"]).round(2)
+    for fam, g in spread.groupby("family"):
+        m = g.drop(columns=["detector", "family"])
+        log_runs([dict(fold="pooled", seed=f"{len(g)} seeds", stage=2, model=f"{fam}|official", metric_main=f"{c}_mean",
+                       value=round(m[c].mean(), 3)) for c in m.columns], "w3_t2b_cycle",
+                 f"sd={m.std().round(2).to_dict()}")
     with pd.option_context("display.width", 250, "display.max_columns", 30):
         print("\n", thr.to_string(index=False))
         print("\n", tab[tab.events_def == "official"][["detector", "fold", "detected", "pre_onset", "L_onset_h",
@@ -167,7 +172,7 @@ def main():
         print("\nEpisodes touching failure zones:\n", eps[~eps.is_fa].to_string(index=False))
         print("\n", ev[["events_def", "detector", "id", "t_a", "L_onset_h", "L_func_h",
                         "long_pre_alert", "outcome"]].to_string(index=False))
-    print("\nIForest over seeds:\n", spread.to_string(index=False), "\n", stats.to_string())
+    print("\nStochastic detectors over seeds:\n", spread.to_string(index=False), "\n", stats.to_string())
     print(f"Saved -> {out}")
 
 

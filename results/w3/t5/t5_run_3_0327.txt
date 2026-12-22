@@ -1,0 +1,2 @@
+Hình. Đợt máy nén chạy liên tục 27/03 07:12 – 27/03 11:38/2020 (4.4 giờ, xếp loại: failure-like), cửa sổ ±24 giờ. (a), (c): dải là min–max và đường là trung bình trong 30 phút; (d): mỗi điểm là một lần máy nén nghỉ.
+Nguồn: tác giả tính từ MetroPT-3 (Davari et al., 2023). Script: scripts/w3_t5_run_profiles.py
