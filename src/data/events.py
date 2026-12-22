@@ -37,6 +37,11 @@ UNOFFICIAL = _frame([
     (12, "2020-07-17 04:30", "2020-07-17 05:30", "Air leak"),
 ])
 
+# Sensitivity (G1 2.4): all 16 intervals as events, nothing masked (label set used by Toribio et al., 2026)
+ALL16 = (pd.concat([OFFICIAL.assign(id=OFFICIAL.id.astype(str)),
+                    UNOFFICIAL.assign(id="U" + UNOFFICIAL.id.astype(str))], ignore_index=True)
+         .sort_values("start", ignore_index=True))
+
 # MetroPT-2: báo cáo của công ty vận hành (Veloso et al., 2022)
 OFFICIAL_MT2 = _frame([
     (1, "2022-06-04 10:19:24", "2022-06-04 14:22:39", "Air leak"),

@@ -1,7 +1,8 @@
 # MetroPT-3 rolling-origin folds (W1 A5, approved in G2). Single source for all scripts.
 # train = [train_start, val_start), val = [val_start, train_end), test = [test_start, test_end]
+# train_end moved 17:00 -> 16:00 (22/12/2026): embargo to test_start = 8 h >= max horizon 6 h + window 120 min (G1 App. C)
 folds:
-  - {fold: 1, train_start: "2020-02-01", val_start: "2020-02-15 17:00:00", train_end: "2020-02-29 17:00:00", test_start: "2020-03-01", test_end: "2020-04-20 00:00:00"}
-  - {fold: 2, train_start: "2020-02-01", val_start: "2020-04-05 17:00:00", train_end: "2020-04-19 17:00:00", test_start: "2020-04-20", test_end: "2020-05-31 00:00:00"}
-  - {fold: 3, train_start: "2020-02-01", val_start: "2020-05-16 17:00:00", train_end: "2020-05-30 17:00:00", test_start: "2020-05-31", test_end: "2020-06-09 00:00:00"}
-  - {fold: 4, train_start: "2020-02-01", val_start: "2020-05-25 17:00:00", train_end: "2020-06-08 17:00:00", test_start: "2020-06-09", test_end: "2020-09-01 03:59:51"}
+  - {fold: 1, train_start: "2020-02-01", val_start: "2020-02-15 17:00:00", train_end: "2020-02-29 16:00:00", test_start: "2020-03-01", test_end: "2020-04-20 00:00:00"}
+  - {fold: 2, train_start: "2020-02-01", val_start: "2020-04-05 17:00:00", train_end: "2020-04-19 16:00:00", test_start: "2020-04-20", test_end: "2020-05-31 00:00:00"}
+  - {fold: 3, train_start: "2020-02-01", val_start: "2020-05-16 17:00:00", train_end: "2020-05-30 16:00:00", test_start: "2020-05-31", test_end: "2020-06-09 00:00:00"}
+  - {fold: 4, train_start: "2020-02-01", val_start: "2020-05-25 17:00:00", train_end: "2020-06-08 16:00:00", test_start: "2020-06-09", test_end: "2020-09-01 03:59:51"}

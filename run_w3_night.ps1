@@ -1,5 +1,7 @@
 # Week-3 remaining experiments in one go (about 30-60 min on a laptop CPU; stage 1 is not retrained).
 # A failing step is logged and skipped; the overview always runs at the end. Full log: results/w3/run_night_log.txt
+# Writes into results/w3. Already run on 21/12; to rerun everything use run_w3.ps1 (separate output folder).
+if (Test-Path results/w3/t2d) { Write-Host "results/w3 already holds these results; use run_w3.ps1 instead." -ForegroundColor Red; exit 1 }
 $py = ".venv\Scripts\python"
 $failed = @()
 New-Item -ItemType Directory -Force results/w3 | Out-Null

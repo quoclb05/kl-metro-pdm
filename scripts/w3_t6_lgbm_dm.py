@@ -20,6 +20,7 @@ from sklearn.feature_selection import VarianceThreshold
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from src.paths import W3  # noqa: E402
 import scripts.w2_t1_stage1_fix as s1  # noqa: E402
 from src.data.folds import load_folds  # noqa: E402
 from src.data.load import find_frozen, load_metropt3  # noqa: E402
@@ -27,7 +28,7 @@ from src.eval.dm import dm_hac, dm_nonoverlap  # noqa: E402
 from src.eval.events import in_intervals  # noqa: E402
 from src.log import log_runs  # noqa: E402
 
-T6 = ROOT / "results/w3/t6"
+T6 = W3 / "t6"
 warnings.filterwarnings("ignore", message="The argument .eval_set. is deprecated")
 LAGS = (10, 30, 60)
 
@@ -113,7 +114,7 @@ def main():
     ap.add_argument("--folds", type=int, nargs="+", default=[1, 2, 3, 4])
     ap.add_argument("--window", type=int, default=120)
     ap.add_argument("--stride", type=int, default=5)
-    ap.add_argument("--out", default=str(ROOT / "results/w3/t6_lgbm"))
+    ap.add_argument("--out", default=str(W3 / "t6_lgbm"))
     args = ap.parse_args()
     s1.WIN = args.window
     out = Path(args.out)

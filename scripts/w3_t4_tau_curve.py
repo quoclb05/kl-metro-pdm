@@ -19,6 +19,7 @@ from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator  # noqa: 
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from src.paths import W3  # noqa: E402
 from scripts.w2_t3_event_profiles import RAW, W1, cycles, minute_features  # noqa: E402
 from scripts.w2_t4_baselines import MASK_POST, MASK_PRE  # noqa: E402
 from src.data.events import OFFICIAL, UNOFFICIAL  # noqa: E402
@@ -31,7 +32,7 @@ from src.viz import style as st  # noqa: E402
 TAUS = np.round(np.arange(0.20, 0.901, 0.05), 2)
 DELTAS = np.round(np.arange(0.05, 0.601, 0.05), 2)
 PRESET = 0.5
-T5_RUNS = ROOT / "results/w3/t5/t5_runs.csv"
+T5_RUNS = W3 / "t5/t5_runs.csv"
 
 
 def score_threshold(alerts, folds, gaps, masks):
@@ -97,7 +98,7 @@ def plot(tab, out):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(ROOT / "results/w3/t4"))
+    ap.add_argument("--out", default=str(W3 / "t4"))
     out = Path(ap.parse_args().out)
     out.mkdir(parents=True, exist_ok=True)
     st.use()

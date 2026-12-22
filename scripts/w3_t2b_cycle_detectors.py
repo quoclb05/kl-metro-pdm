@@ -15,11 +15,12 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from src.paths import W3  # noqa: E402
 from scripts.w2_t3_event_profiles import RAW, W1, cycles, minute_features  # noqa: E402
 from scripts.w2_t4_baselines import MASK_POST, MASK_PRE, summarise  # noqa: E402
 from scripts.w3_t1_rerun_t4 import TAU, score  # noqa: E402
 from src.data.cycle_features import CYCLE, cycle_features  # noqa: E402
-from src.data.events import EFFECTIVE, OFFICIAL, UNOFFICIAL, healthy_mask  # noqa: E402
+from src.data.events import ALL16, EFFECTIVE, OFFICIAL, UNOFFICIAL, healthy_mask  # noqa: E402
 from src.data.folds import load_folds  # noqa: E402
 from src.data.load import find_frozen, load_metropt3  # noqa: E402
 from src.log import log_runs  # noqa: E402
@@ -106,7 +107,7 @@ def seed_spread(tab, eps, folds):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(ROOT / "results/w3/t2b"))
+    ap.add_argument("--out", default=str(W3 / "t2b"))
     out = Path(ap.parse_args().out)
     out.mkdir(parents=True, exist_ok=True)
 
@@ -137,8 +138,8 @@ def main():
     alerts[f"duty60>={TAU}"] = m["duty60"] >= TAU
 
     tabs, evs = [], []
-    for tag, events in [("official", OFFICIAL), ("effective", EFFECTIVE)]:
-        e_all, s_all = zip(*[score(n, a, events, folds, gaps, masks) for n, a in alerts.items()])
+    for tag, events, msk in [("official", OFFICIAL, masks), ("effective", EFFECTIVE, masks), ("all16", ALL16, [])]:
+        e_all, s_all = zip(*[score(n, a, events, folds, gaps, msk) for n, a in alerts.items()])
         ev, sums = pd.concat(e_all, ignore_index=True), pd.concat(s_all, ignore_index=True)
         tab = summarise(ev, sums)
         tab.insert(0, "events_def", tag)

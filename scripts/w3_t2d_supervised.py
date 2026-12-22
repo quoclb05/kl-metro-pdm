@@ -20,12 +20,13 @@ from xgboost import XGBClassifier
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from src.paths import W3  # noqa: E402
 from scripts.w2_t3_event_profiles import W1  # noqa: E402
 from scripts.w2_t4_baselines import MASK_POST, MASK_PRE, summarise  # noqa: E402
 from scripts.w3_t1_rerun_t4 import score  # noqa: E402
 from scripts.w3_t2a_residual_detectors import HZ, T6, residuals  # noqa: E402
 from scripts.w3_t2b_cycle_detectors import SMOOTH  # noqa: E402
-from src.data.events import OFFICIAL, UNOFFICIAL  # noqa: E402
+from src.data.events import ALL16, OFFICIAL, UNOFFICIAL  # noqa: E402
 from src.data.folds import load_folds  # noqa: E402
 from src.eval.events import in_intervals, masked_intervals, merge_intervals, to_intervals  # noqa: E402
 from src.log import log_runs  # noqa: E402
@@ -66,12 +67,12 @@ def tos(X0, Xs, seed):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--horizon", choices=list(HZ), default="3h")
-    ap.add_argument("--out", default=str(ROOT / "results/w3/t2d"))
+    ap.add_argument("--out", default=str(W3 / "t2d"))
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
 
-    fz = pd.read_csv(ROOT / "results/w3/t1/frozen_segments.csv")
+    fz = pd.read_csv(W3 / "t1/frozen_segments.csv")
     gaps = merge_intervals(to_intervals(pd.read_csv(W1 / "mt3_gaps.csv"), "gap_start", "gap_end"),
                            to_intervals(fz, "start", "end"))
     masks = [(a - MASK_PRE, b + MASK_POST) for a, b in to_intervals(UNOFFICIAL)]
@@ -118,17 +119,22 @@ def main():
 
     info = pd.DataFrame(info)
     info.to_csv(out / f"t2d_train_info_{args.horizon}.csv", index=False)
-    e_all, s_all = zip(*[score(n, a, OFFICIAL, sup, gaps, masks) for n, a in alerts.items()])
-    ev = pd.concat(e_all, ignore_index=True)
-    tab = summarise(ev, pd.concat(s_all, ignore_index=True))
-    tab.insert(0, "events_def", "official")
-    rule = pd.read_csv(ROOT / "results/w3/t1/t4_summary.csv").query(
-        "detector == 'duty60>=0.5' and events_def == 'official' and fold in ['2', '3', '4']")
+    tabs, evs = [], []
+    for tag, events, msk in (("official", OFFICIAL, masks), ("all16", ALL16, [])):
+        e_all, s_all = zip(*[score(n, a, events, sup, gaps, msk) for n, a in alerts.items()])
+        e = pd.concat(e_all, ignore_index=True)
+        t = summarise(e, pd.concat(s_all, ignore_index=True))
+        t.insert(0, "events_def", tag)
+        e.insert(0, "events_def", tag)
+        tabs.append(t); evs.append(e)
+    tab, ev = pd.concat(tabs, ignore_index=True), pd.concat(evs, ignore_index=True)
+    rule = pd.read_csv(W3 / "t1/t4_summary.csv").query(
+        "detector == 'duty60>=0.5' and events_def in ['official', 'all16'] and fold in ['2', '3', '4']")
     tab = pd.concat([tab, rule], ignore_index=True)
     tab.to_csv(out / f"t2d_summary_{args.horizon}.csv", index=False)
     ev.to_csv(out / f"t2d_events_{args.horizon}.csv", index=False)
 
-    pooled = tab[tab.fold.astype(str) == "pooled"]
+    pooled = tab[(tab.fold.astype(str) == "pooled") & (tab.events_def == "official")]
     log_runs([dict(fold="pooled 2-4", seed=d.split("_s")[-1], stage=2, model=f"{d.split('_s')[0]}|official",
                    metric_main=c, value=v) for d, g in pooled.set_index("detector").iterrows()
               for c, v in g[["detected", "pre_onset", "fa_per_30d"]].items()],

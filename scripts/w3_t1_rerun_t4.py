@@ -7,9 +7,10 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from src.paths import W3  # noqa: E402
 from scripts.w2_t3_event_profiles import RAW, W1, cycles, minute_features  # noqa: E402
 from scripts.w2_t4_baselines import MASK_POST, MASK_PRE, STARTUP_X, lps_inservice, summarise  # noqa: E402
-from src.data.events import EFFECTIVE, OFFICIAL, UNOFFICIAL  # noqa: E402
+from src.data.events import ALL16, EFFECTIVE, OFFICIAL, UNOFFICIAL  # noqa: E402
 from src.data.folds import load_folds  # noqa: E402
 from src.data.load import find_frozen, load_metropt3  # noqa: E402
 from src.log import log_runs  # noqa: E402
@@ -55,7 +56,7 @@ def log_pooled(tab, config, notes):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(ROOT / "results/w3/t1"))
+    ap.add_argument("--out", default=str(W3 / "t1"))
     out = Path(ap.parse_args().out)
     out.mkdir(parents=True, exist_ok=True)
 
@@ -73,12 +74,12 @@ def main():
     folds = load_folds()
 
     tabs, evs = [], []
-    for tag, events in [("official", OFFICIAL), ("effective", EFFECTIVE)]:
+    for tag, events, msk in [("official", OFFICIAL, masks), ("effective", EFFECTIVE, masks), ("all16", ALL16, [])]:
         e_all, s_all = [], []
         for x in STARTUP_X:
-            e, s = score(f"LPS_inservice_x{x}", lps_inservice(m, gaps, x), events, folds, gaps, masks)
+            e, s = score(f"LPS_inservice_x{x}", lps_inservice(m, gaps, x), events, folds, gaps, msk)
             e_all.append(e); s_all.append(s)
-        e, s = score(f"duty60>={TAU}", m["duty60"] >= TAU, events, folds, gaps, masks)
+        e, s = score(f"duty60>={TAU}", m["duty60"] >= TAU, events, folds, gaps, msk)
         e_all.append(e); s_all.append(s)
         ev, sums = pd.concat(e_all, ignore_index=True), pd.concat(s_all, ignore_index=True)
         tab = summarise(ev, sums)

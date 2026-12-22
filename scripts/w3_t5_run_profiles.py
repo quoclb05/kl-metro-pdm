@@ -17,6 +17,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from src.paths import W3  # noqa: E402
 from scripts.w2_t3_event_profiles import RAW, RUN_MIN, W1, cycles, minute_features  # noqa: E402
 from src.data.cycle_features import cycle_features  # noqa: E402
 from src.data.events import OFFICIAL, UNOFFICIAL, healthy_mask  # noqa: E402
@@ -121,7 +122,7 @@ def overview(m, f, gaps, runs, out):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(ROOT / "results/w3/t5"))
+    ap.add_argument("--out", default=str(W3 / "t5"))
     out = Path(ap.parse_args().out)
     out.mkdir(parents=True, exist_ok=True)
     st.use()

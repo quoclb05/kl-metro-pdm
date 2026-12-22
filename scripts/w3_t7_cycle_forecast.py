@@ -20,12 +20,13 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from src.paths import W3  # noqa: E402
 from scripts.w2_t3_event_profiles import RAW, W1, cycles, minute_features  # noqa: E402
 from scripts.w2_t4_baselines import MASK_POST, MASK_PRE, summarise  # noqa: E402
 from scripts.w3_t1_rerun_t4 import score  # noqa: E402
 from scripts.w3_t2b_cycle_detectors import FA_BUDGET, GRID, SMOOTH  # noqa: E402
 from src.data.cycle_features import CYCLE, cycle_features  # noqa: E402
-from src.data.events import OFFICIAL, UNOFFICIAL, healthy_mask  # noqa: E402
+from src.data.events import ALL16, OFFICIAL, UNOFFICIAL, healthy_mask  # noqa: E402
 from src.data.folds import load_folds  # noqa: E402
 from src.data.load import find_frozen, load_metropt3  # noqa: E402
 from src.eval.events import (evaluate_events, in_intervals, masked_intervals,  # noqa: E402
@@ -115,7 +116,7 @@ def detect(resid, ok_stamp, folds, gaps, masks, hname):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--detect", nargs="+", default=["1h", "3h", "6h"], help="horizons for stage-2 detection")
-    ap.add_argument("--out", default=str(ROOT / "results/w3/t7"))
+    ap.add_argument("--out", default=str(W3 / "t7"))
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -145,15 +146,19 @@ def main():
     print("\n", summ.to_string())
 
     ok_stamp = pd.Series(ok, index=f.index)
-    rule = pd.read_csv(ROOT / "results/w3/t1/t4_summary.csv").query("detector == 'duty60>=0.5' and events_def == 'official'")
+    rule = pd.read_csv(W3 / "t1/t4_summary.csv").query(
+        "detector == 'duty60>=0.5' and events_def in ['official', 'all16']")
     for hname in args.detect:
         alerts = detect(resid, ok_stamp, folds, gaps, masks, hname)
-        e_all, s_all = zip(*[score(n, a, OFFICIAL, folds, gaps, masks) for n, a in alerts.items()])
-        tab = summarise(pd.concat(e_all, ignore_index=True), pd.concat(s_all, ignore_index=True))
-        tab.insert(0, "events_def", "official")
-        tab = pd.concat([tab, rule], ignore_index=True)
+        tabs = []
+        for tag, events, msk in (("official", OFFICIAL, masks), ("all16", ALL16, [])):
+            e_all, s_all = zip(*[score(n, a, events, folds, gaps, msk) for n, a in alerts.items()])
+            t = summarise(pd.concat(e_all, ignore_index=True), pd.concat(s_all, ignore_index=True))
+            t.insert(0, "events_def", tag)
+            tabs.append(t)
+        tab = pd.concat([*tabs, rule], ignore_index=True)
         tab.to_csv(out / f"t7_summary_{hname}.csv", index=False)
-        pooled = tab[tab.fold.astype(str) == "pooled"]
+        pooled = tab[(tab.fold.astype(str) == "pooled") & (tab.events_def == "official")]
         log_runs([dict(fold="pooled", seed=0, stage=2, model=f"{d}|official", metric_main=c, value=v)
                   for d, g in pooled.set_index("detector").iterrows()
                   for c, v in g[["detected", "pre_onset", "fa_per_30d"]].items()],

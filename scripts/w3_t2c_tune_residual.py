@@ -17,6 +17,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from src.paths import W3  # noqa: E402
 from scripts.w2_t3_event_profiles import W1  # noqa: E402
 from scripts.w2_t4_baselines import MASK_POST, MASK_PRE, summarise  # noqa: E402
 from scripts.w3_t1_rerun_t4 import score  # noqa: E402
@@ -56,12 +57,12 @@ def val_eval(sc, mids, folds, k, t, gaps, masks):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--horizon", choices=list(HZ), default="3h")
-    ap.add_argument("--out", default=str(ROOT / "results/w3/t2c"))
+    ap.add_argument("--out", default=str(W3 / "t2c"))
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
 
-    fz = pd.read_csv(ROOT / "results/w3/t1/frozen_segments.csv")
+    fz = pd.read_csv(W3 / "t1/frozen_segments.csv")
     gaps = merge_intervals(to_intervals(pd.read_csv(W1 / "mt3_gaps.csv"), "gap_start", "gap_end"),
                            to_intervals(fz, "start", "end"))
     masks = [(a - MASK_PRE, b + MASK_POST) for a, b in to_intervals(UNOFFICIAL)]
@@ -115,7 +116,7 @@ def main():
     sel = pd.DataFrame(grid_rows_sel)
     e_all, s_all = zip(*[score(n, a, OFFICIAL, folds, gaps, masks) for n, a in alerts.items()])
     tab = summarise(pd.concat(e_all, ignore_index=True), pd.concat(s_all, ignore_index=True))
-    rule = pd.read_csv(ROOT / "results/w3/t1/t4_summary.csv").query("detector == 'duty60>=0.5' and events_def == 'official'")
+    rule = pd.read_csv(W3 / "t1/t4_summary.csv").query("detector == 'duty60>=0.5' and events_def == 'official'")
     tab = pd.concat([tab, rule[rule.columns.intersection(tab.columns)]], ignore_index=True)
 
     sfx = f"_{args.horizon}"

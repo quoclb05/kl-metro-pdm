@@ -1,11 +1,19 @@
-# Reproduce all week-3 results from a clean checkout (G2 Q3). Stage 1 is long: use -SkipStage1 to skip it.
+# Reproduce all week-3 results from a clean checkout (G2 Q3). Commit first so every log row has a clean hash.
+# Stage 1 is long (about 4 h for windows 120 and 60): use -SkipStage1 to skip it.
 # A failing step is logged and skipped; the overview at the end always runs, so the report frame stays complete.
-param([switch]$SkipStage1)
+param([switch]$SkipStage1, [string]$Out = "results/w3_e8h")
+# All scripts write under $Out (env W3_RESULTS), so earlier results in results/w3 are never overwritten.
+if ((Test-Path $Out) -and (Get-ChildItem $Out -Recurse -File | Select-Object -First 1)) {
+    Write-Host "$Out already has files; pick a new -Out folder." -ForegroundColor Red; exit 1
+}
+$env:W3_RESULTS = $Out
 $py = ".venv\Scripts\python"
 $failed = @()
+New-Item -ItemType Directory -Force $Out | Out-Null
+Start-Transcript -Path "$Out/run_w3_log.txt" -Append | Out-Null
 
 function Step($name, [string[]]$cmd) {
-    Write-Host "`n=== $name ===" -ForegroundColor Cyan
+    Write-Host "`n=== $(Get-Date -Format HH:mm:ss) $name ===" -ForegroundColor Cyan
     & $py @cmd
     if ($LASTEXITCODE) { $script:failed += $name; Write-Host "FAILED: $name" -ForegroundColor Red }
 }
@@ -17,8 +25,11 @@ foreach ($s in "w3_t1_rerun_t4", "w3_t5_run_profiles", "w3_t4_tau_curve", "w3_t2
 if (-not $SkipStage1) {
     Step "stage1" @("scripts/w2_t1_stage1_fix.py", "--folds", "1", "2", "3", "4", "--seeds", "0", "1", "2", "--stride", "5",
                     "--lr", "1e-3", "--window", "120", "--epochs", "300", "--patience", "30", "--save-val",
-                    "--config", "w3_t6_stage1_e300p30", "--out", "results/w3/t6")
+                    "--config", "w3_t6_stage1_e300p30", "--out", "$Out/t6")
     Step "t6_convergence" @("scripts/w3_t6_convergence.py", "--patience", "30")
+    Step "stage1_w60" @("scripts/w2_t1_stage1_fix.py", "--folds", "1", "2", "3", "4", "--seeds", "0", "1", "2", "--stride", "5",
+                        "--lr", "1e-3", "--window", "60", "--epochs", "300", "--patience", "30",
+                        "--config", "w3_t6_stage1_w60_e300p30", "--out", "$Out/t6_w60")
 }
 foreach ($h in "1h", "3h", "6h") {
     Step "t2a_$h" @("scripts/w3_t2a_residual_detectors.py", "--horizon", $h)
@@ -30,5 +41,7 @@ Step "t7_cycle_forecast" @("scripts/w3_t7_cycle_forecast.py")
 Step "t6_lgbm_dm" @("scripts/w3_t6_lgbm_dm.py")
 Step "overview" @("scripts/w3_overview.py")
 
-if ($failed) { Write-Host "`nFailed steps: $($failed -join ', ')" -ForegroundColor Red; exit 1 }
-Write-Host "`nAll steps done." -ForegroundColor Green
+if ($failed) { Write-Host "`nFailed steps: $($failed -join ', ')" -ForegroundColor Red }
+else { Write-Host "`nAll steps done." -ForegroundColor Green }
+Stop-Transcript | Out-Null
+if ($failed) { exit 1 }

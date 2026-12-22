@@ -1,0 +1,28 @@
+# Primary week-3 analysis, fixed on 22/12/2026 before the final rerun on a clean commit (G1 App. C).
+# Every other variant is reported as sensitivity analysis and is not chosen by its test result.
+stage1:
+  model: CNN-LSTM
+  window_min: 120          # chosen on validation in W2 (G3 Q4); window 60 = appendix (G3 2.2)
+  lr: 1.0e-3
+  max_epochs: 300
+  patience: 30             # run B; run A (100/15) kept as comparison
+  seeds: [0, 1, 2]
+  train_stride: 5
+  inference_stride: 1
+stage2:
+  detectors: [ECOD, IForest]            # G3 T2, first version
+  inputs:
+    a: stage-1 residuals, horizon 1h, DV_pressure dropped, fit on healthy first half of own fold validation
+    b: cycle-level features, no stage 1, fit on healthy train
+  threshold: smallest on grid with FA <= 1 per 30 days on validation 1..k (expanding window)
+  smoothing_min: 10
+baseline: duty60 >= 0.5 (preset)
+evaluation: official and effective event times; W 6h, B 24h, G 30min, unofficial intervals masked
+sensitivity:
+  - residual horizons 3h, 6h
+  - AE, PCA, LOF
+  - stage-2 tuning on validation (T2(c))
+  - expanding fit set
+  - supervised XGBOD, LightGBM (folds 2-4)
+  - stage 1 forecasting cycle features (T7)
+  - folds 2-4 only (Fold 1 cold start)

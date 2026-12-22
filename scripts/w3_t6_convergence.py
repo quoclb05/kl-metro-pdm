@@ -17,6 +17,7 @@ from matplotlib.lines import Line2D  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from src.paths import W3  # noqa: E402
 from src.viz import style as st  # noqa: E402
 
 
@@ -65,7 +66,7 @@ def plot(df, out, patience):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--t6", default=str(ROOT / "results/w3/t6"))
+    ap.add_argument("--t6", default=str(W3 / "t6"))
     ap.add_argument("--patience", type=int, default=30, help="EarlyStopping patience of that run")
     args = ap.parse_args()
     t6 = Path(args.t6)

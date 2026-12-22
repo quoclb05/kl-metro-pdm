@@ -18,17 +18,18 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from src.paths import W3  # noqa: E402
 from scripts.w2_t3_event_profiles import W1  # noqa: E402
 from scripts.w2_t4_baselines import MASK_POST, MASK_PRE, summarise  # noqa: E402
 from scripts.w3_t1_rerun_t4 import score  # noqa: E402
 from scripts.w3_t2b_cycle_detectors import FA_BUDGET, GRID, SMOOTH  # noqa: E402
-from src.data.events import EFFECTIVE, OFFICIAL, UNOFFICIAL  # noqa: E402
+from src.data.events import ALL16, EFFECTIVE, OFFICIAL, UNOFFICIAL  # noqa: E402
 from src.data.folds import load_folds  # noqa: E402
 from src.eval.events import evaluate_events, merge_intervals, pooled_fa_rate, to_intervals  # noqa: E402
 from src.log import log_runs  # noqa: E402
 from src.models.detectors import AE, ECOD, LOF, PCA, IForest, calibrator, pick_threshold  # noqa: E402
 
-T6 = ROOT / "results/w3/t6"
+T6 = W3 / "t6"
 DROP = ["DV_pressure"]
 HZ = {"1h": 60, "3h": 180, "6h": 360}
 
@@ -83,10 +84,10 @@ def main():
     ap.add_argument("--fit", choices=["own", "expanding"], default="own")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
-    out = Path(args.out or ROOT / ("results/w3/t2a" if args.fit == "own" else "results/w3/t2a_fitexp"))
+    out = Path(args.out or W3 / ("t2a" if args.fit == "own" else "t2a_fitexp"))
     out.mkdir(parents=True, exist_ok=True)
 
-    fz = pd.read_csv(ROOT / "results/w3/t1/frozen_segments.csv")
+    fz = pd.read_csv(W3 / "t1/frozen_segments.csv")
     gaps = merge_intervals(to_intervals(pd.read_csv(W1 / "mt3_gaps.csv"), "gap_start", "gap_end"),
                            to_intervals(fz, "start", "end"))
     masks = [(a - MASK_PRE, b + MASK_POST) for a, b in to_intervals(UNOFFICIAL)]
@@ -121,15 +122,15 @@ def main():
             lead_rows.append(dict(detector=name, lead4_h=lead_first(a, OFFICIAL, 4, gaps, masks, folds.loc[4])))
 
     tabs, evs = [], []
-    for tag, events in [("official", OFFICIAL), ("effective", EFFECTIVE)]:
-        e_all, s_all = zip(*[score(n, a, events, folds, gaps, masks) for n, a in alerts.items()])
+    for tag, events, msk in [("official", OFFICIAL, masks), ("effective", EFFECTIVE, masks), ("all16", ALL16, [])]:
+        e_all, s_all = zip(*[score(n, a, events, folds, gaps, msk) for n, a in alerts.items()])
         ev, sums = pd.concat(e_all, ignore_index=True), pd.concat(s_all, ignore_index=True)
         tab = summarise(ev, sums)
         tab.insert(0, "events_def", tag)
         ev.insert(0, "events_def", tag)
         tabs.append(tab); evs.append(ev)
     tab, ev = pd.concat(tabs, ignore_index=True), pd.concat(evs, ignore_index=True)
-    rule = pd.read_csv(ROOT / "results/w3/t1/t4_summary.csv").query("detector == 'duty60>=0.5'")
+    rule = pd.read_csv(W3 / "t1/t4_summary.csv").query("detector == 'duty60>=0.5'")
     tab = pd.concat([tab, rule], ignore_index=True)
     thr = pd.DataFrame(thr_rows)
     lead = pd.DataFrame(lead_rows)
