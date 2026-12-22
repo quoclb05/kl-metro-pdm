@@ -105,12 +105,8 @@ def seed_spread(tab, eps, folds):
     return pd.DataFrame(rows)
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(W3 / "t2b"))
-    out = Path(ap.parse_args().out)
-    out.mkdir(parents=True, exist_ok=True)
-
+def prepare():
+    """Minute features, cycle features, gaps (incl. frozen), unofficial masks, healthy fit rows."""
     raw = load_metropt3(RAW)
     frozen = find_frozen(raw)
     gaps = merge_intervals(to_intervals(pd.read_csv(W1 / "mt3_gaps.csv"), "gap_start", "gap_end"), frozen)
@@ -119,20 +115,36 @@ def main():
     m = minute_features(raw, seg)
     f = cycle_features(m, seg)
     masks = [(a - MASK_PRE, b + MASK_POST) for a, b in to_intervals(UNOFFICIAL)]
-    folds = load_folds()
     ok = (healthy_mask(f.index) & f.notna().all(axis=1).to_numpy()
           & ~in_intervals(f.index, masked_intervals(gaps)))
+    return m, f, gaps, masks, ok
+
+
+def cycle_alerts(Det, f, ok, folds, gaps, masks):
+    """Test alerts of one detector on cycle features, with its fold scores, train stats and thresholds."""
+    sc, stats = fold_scores(Det, f, ok, folds)
+    thr = thresholds(sc, folds, gaps, masks)
+    a = pd.Series(False, index=f.index)
+    for k, r in folds.iterrows():
+        te = (f.index >= r.test_start) & (f.index <= r.test_end)
+        a[te] = (sc[k] >= thr.loc[k, "threshold"])[te]
+    return a, stats, thr
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=str(W3 / "t2b"))
+    out = Path(ap.parse_args().out)
+    out.mkdir(parents=True, exist_ok=True)
+
+    m, f, gaps, masks, ok = prepare()
+    folds = load_folds()
 
     alerts, thr_tabs, eps = {}, [], []
     for name, Det in DETECTORS.items():
         print(name)
-        sc, stats = fold_scores(Det, f, ok, folds)
-        thr = thresholds(sc, folds, gaps, masks)
+        a, stats, thr = cycle_alerts(Det, f, ok, folds, gaps, masks)
         thr_tabs.append(thr.assign(detector=name))
-        a = pd.Series(False, index=f.index)
-        for k, r in folds.iterrows():
-            te = (f.index >= r.test_start) & (f.index <= r.test_end)
-            a[te] = (sc[k] >= thr.loc[k, "threshold"])[te]
         alerts[name] = a
         eps.append(episode_table(name, a, f, stats, folds, gaps, masks))
     alerts[f"duty60>={TAU}"] = m["duty60"] >= TAU

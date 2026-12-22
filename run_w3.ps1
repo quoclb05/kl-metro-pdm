@@ -40,6 +40,7 @@ foreach ($h in "1h", "3h", "6h") {
 }
 Step "t2c_3h" @("scripts/w3_t2c_tune_residual.py", "--horizon", "3h")
 foreach ($h in "1h", "3h", "6h") { Step "t2d_$h" @("scripts/w3_t2d_supervised.py", "--horizon", $h) }
+Step "protocols" @("scripts/w3_protocols.py")
 Step "t7_cycle_forecast" @("scripts/w3_t7_cycle_forecast.py")
 Step "t6_lgbm_dm" @("scripts/w3_t6_lgbm_dm.py")
 if (-not $SkipStage1) { Step "t6_tcn_dm" @("scripts/w3_t6_tcn_dm.py") }

@@ -70,6 +70,30 @@ def fold_score(fold, seed, Det, h, r, fit=None):
     return s.rolling(SMOOTH, min_periods=SMOOTH // 2).median(), mid, len(fit)
 
 
+def residual_alerts(name, Det, seed, h, folds, gaps, masks, fit_mode="own"):
+    """Test alerts of one detector on stage-1 residuals; threshold per fold on validation 1..k."""
+    sc, mids = {}, {}
+    for k, r in folds.iterrows():
+        fit = (np.vstack([fit_rows(j, seed, h, folds.loc[j]) for j in folds.loc[:k].index])
+               if fit_mode == "expanding" else None)
+        sc[k], mids[k], n_fit = fold_score(k, seed, Det, h, r, fit)
+        print(f"  {name} fold {k}: fit rows {n_fit}")
+    a = pd.Series(False, index=pd.date_range(min(s.index[0] for s in sc.values()),
+                                             max(s.index[-1] for s in sc.values()), freq="1min"))
+    thr = []
+    for k, r in folds.iterrows():
+        def fa(t, k=k):
+            return pooled_fa_rate([evaluate_events(sc[j] >= t, OFFICIAL, gaps, mids[j],
+                                                   folds.loc[j, "train_end"], masks=masks)[1]
+                                   for j in folds.loc[:k].index])
+        t = pick_threshold(GRID, fa, FA_BUDGET)
+        thr.append(dict(detector=name, fold=k, threshold=t, val_fa_per_30d=round(fa(t), 2)))
+        te = (sc[k].index >= r.test_start) & (sc[k].index <= r.test_end)
+        hit = (sc[k] >= t)[te]
+        a.loc[hit.index] = hit.to_numpy()
+    return a, thr
+
+
 def lead_first(a, events, eid, gaps, masks, r):
     """Hours from the first episode touching [s - 24 h, e] to s (not capped at W)."""
     ev = events.set_index("id").loc[eid]
@@ -100,24 +124,8 @@ def main():
         for det, Det in [("ECOD", ECOD), ("PCA", PCA), ("IForest", partial(IForest, seed=seed)),
                          ("AE", partial(AE, seed=seed)), ("LOF", partial(LOF, seed=seed))]:
             name = f"{det}_res{args.horizon}_s{seed}"
-            sc, mids = {}, {}
-            for k, r in folds.iterrows():
-                fit = (np.vstack([fit_rows(j, seed, args.horizon, folds.loc[j]) for j in folds.loc[:k].index])
-                       if args.fit == "expanding" else None)
-                sc[k], mids[k], n_fit = fold_score(k, seed, Det, args.horizon, r, fit)
-                print(f"  {name} fold {k}: fit rows {n_fit}")
-            a = pd.Series(False, index=pd.date_range(min(s.index[0] for s in sc.values()),
-                                                     max(s.index[-1] for s in sc.values()), freq="1min"))
-            for k, r in folds.iterrows():
-                def fa(t, k=k):
-                    return pooled_fa_rate([evaluate_events(sc[j] >= t, OFFICIAL, gaps, mids[j],
-                                                           folds.loc[j, "train_end"], masks=masks)[1]
-                                           for j in folds.loc[:k].index])
-                t = pick_threshold(GRID, fa, FA_BUDGET)
-                thr_rows.append(dict(detector=name, fold=k, threshold=t, val_fa_per_30d=round(fa(t), 2)))
-                te = (sc[k].index >= r.test_start) & (sc[k].index <= r.test_end)
-                hit = (sc[k] >= t)[te]
-                a.loc[hit.index] = hit.to_numpy()
+            a, thr = residual_alerts(name, Det, seed, args.horizon, folds, gaps, masks, args.fit)
+            thr_rows += thr
             alerts[name] = a
             lead_rows.append(dict(detector=name, lead4_h=lead_first(a, OFFICIAL, 4, gaps, masks, folds.loc[4])))
 

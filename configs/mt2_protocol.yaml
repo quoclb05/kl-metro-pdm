@@ -1,0 +1,23 @@
+# MetroPT-2 out-of-sample check, fixed on 22/12/2026 before any model is run on MetroPT-2 (G1 week 6).
+# Run only after the model freeze (M3, 17/01/2027). Nothing below is tuned on MetroPT-2.
+data:
+  file: data/raw/metropt2/MetroPT2.csv      # Zenodo doi:10.5281/zenodo.7766691 (same as Jakobs et al.)
+  gaps: results/w1/mt2_gaps.csv
+  frozen_as_gaps: true                       # same rule as MetroPT-3 (all analog constant >= 30 min)
+  signals: MetroPT-3 set only                # Flowmeter, GPS left out so inputs match MetroPT-3
+  minute_aggregation: as MetroPT-3 (analog mean, states share, flags max, Caudal sum)
+split:                                       # train period of Jakobs et al. (failure-free)
+  train: [2022-04-28, 2022-05-25]
+  validation: [2022-05-25, 2022-06-01]       # early stopping and FA-budget thresholds only
+  embargo: none needed (validation ends before test; windows never cross)
+  test: [2022-06-01, 2022-07-28]
+events:
+  main: "#1 air leak 2022-06-04 10:19:24 - 14:22:39"
+  separate: "#2 oil leak 2022-07-11 10:10:18 - 07-14 10:22:08 (different failure type, G2)"
+models:                                      # the frozen configuration in configs/w3_primary.yaml
+  stage1: CNN-LSTM, window 120, lr 1e-3, 300 epochs, patience 30, seeds 0-2, healthy train only
+  stage2: ECOD and IForest on stage-1 residuals (1 h, DV_pressure dropped) and on cycle features
+  rules: duty60 >= 0.5 and in-service LPS (x = 10/30/60 min), preset
+thresholds: smallest grid value with FA <= 1 per 30 days on the validation week
+evaluation: event-based, W 6 h, B 24 h, G 30 min; L_onset, L_func (>= 2 h), FA per 30 days; lead vs LPS
+report: every seed (min-max); also Jakobs et al. detection times for reference, noting their test-set thresholds
