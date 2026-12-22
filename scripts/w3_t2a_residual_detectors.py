@@ -107,7 +107,10 @@ def main():
     ap.add_argument("--horizon", choices=list(HZ), default="1h")
     ap.add_argument("--fit", choices=["own", "expanding"], default="own")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--stage1", default="t6", help="stage-1 result folder under W3 (needs val and test npz)")
     args = ap.parse_args()
+    global T6
+    T6 = W3 / args.stage1
     out = Path(args.out or W3 / ("t2a" if args.fit == "own" else "t2a_fitexp"))
     out.mkdir(parents=True, exist_ok=True)
 
@@ -162,7 +165,7 @@ def main():
                        metric_main=f"{c}_mean", value=round(g[c].mean(), 3))
                   for c in ("detected", "pre_onset", "fa_fold1", "fa_fold2_4", "lead4_h")],
                  "w3_t2a_residual", f"horizon={args.horizon};drop={DROP};smooth={SMOOTH};fit={args.fit} val first half;"
-                                    f"thr=val second halves 1..k")
+                                    f"thr=val second halves 1..k;stage1={args.stage1}")
     with pd.option_context("display.width", 250, "display.max_columns", 30):
         print("\n", thr.pivot(index="fold", columns="detector", values="threshold").to_string())
         print("\n", spread.to_string(index=False))

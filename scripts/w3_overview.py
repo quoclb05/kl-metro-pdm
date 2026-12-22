@@ -39,7 +39,13 @@ FORECASTS = [
      "python scripts/w3_t6_lgbm_dm.py"),
     ("T7", "Forecasting cycle-level features (LightGBM) vs persistence", "t7/t7_skill_summary.csv", None,
      "python scripts/w3_t7_cycle_forecast.py"),
+    ("T6 TCN", "TCN vs CNN-LSTM, stage 1, with Diebold-Mariano", "t6_tcn_dm/t6_tcn_skill_by_horizon.csv",
+     "t6_tcn_dm/t6_tcn_dm_counts.csv", "python scripts/w3_t6_tcn_dm.py"),
 ]
+PROTOCOLS = ("Protocols", "Same alerts scored under the thesis, Davari-like and Toribio-like protocols",
+             "protocols/protocols_by_detector.csv", "python scripts/w3_protocols.py")
+PROTO_COLS = ["detected", "timely_2h", "fa_per_30d", "TP", "FP", "recall_davari", "precision_davari",
+              "precision_point", "recall_point", "F1"]
 COLS = ["detected", "pre_onset", "n_fa", "fa_per_30d"]
 
 
@@ -127,6 +133,16 @@ def build_forecast(path, dm_rel):
     return body
 
 
+def build_protocols(path):
+    t = pd.read_csv(path)
+    g = t.groupby("family", sort=False)
+    out = g[PROTO_COLS].mean()
+    out.insert(0, "n_seeds", g.size())
+    return ["*Mean over seeds. Thesis: official events (detected, timely_2h, FA). Davari-like: 16 intervals, "
+            "hit = any alert in [s, e] (TP, FP, recall, precision). Toribio-like: per-minute labels (point "
+            "precision, recall, F1).*", "", *md_table(out.round(3))]
+
+
 def main():
     lines = [f"# W3 overview (generated {datetime.datetime.now():%Y-%m-%d %H:%M})", "",
              "Official events unless stated. Range = min–max over seeds. Do not read a single seed as the result (G1).", ""]
@@ -139,6 +155,10 @@ def main():
         st, sec = section(W3 / rel, cmd, lambda p, d=dm_rel: build_forecast(p, d))
         status.append((eid, st))
         body += [f"## {eid}: {question}", "", f"`{cmd}` → `{W3.relative_to(ROOT).as_posix()}/{rel}`", "", *sec]
+    eid, question, rel, cmd = PROTOCOLS
+    st, sec = section(W3 / rel, cmd, build_protocols)
+    status.append((eid, st))
+    body += [f"## {eid}: {question}", "", f"`{cmd}` → `{W3.relative_to(ROOT).as_posix()}/{rel}`", "", *sec]
     lines += ["| Experiment | Status |", "|---|---|", *[f"| {e} | {s} |" for e, s in status], "", *body]
     (W3 / "w3_overview.md").write_text("\n".join(lines), encoding="utf-8")
     print("\n".join(f"{e:14s} {s}" for e, s in status))
