@@ -20,8 +20,8 @@ import tensorflow as tf
 from sklearn.feature_selection import VarianceThreshold
 from sklearn.preprocessing import QuantileTransformer, StandardScaler
 from tensorflow.keras.callbacks import EarlyStopping, ReduceLROnPlateau
-from tensorflow.keras.layers import LSTM, BatchNormalization, Conv1D, Dense, Dropout, Input
-from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import LSTM, Add, BatchNormalization, Conv1D, Dense, Dropout, Input, Lambda
+from tensorflow.keras.models import Model, Sequential
 from tensorflow.keras.regularizers import l2
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -96,6 +96,27 @@ def build_model(n_in, n_feat, n_out, lr):
     return model
 
 
+def build_tcn(n_in, n_feat, n_out, lr, filters=32, kernel=3, dilations=(1, 2, 4, 8, 16, 32)):
+    """Causal dilated residual CNN (TCN); receptive field 1 + 2(k-1)sum(d) = 253 samples."""
+    inp = Input(shape=(n_in, n_feat))
+    x = Conv1D(filters, 1)(inp)
+    for d in dilations:
+        y = x
+        for _ in range(2):
+            y = Conv1D(filters, kernel, padding="causal", dilation_rate=d, activation="relu",
+                       kernel_regularizer=l2(0.001))(y)
+            y = Dropout(0.2)(BatchNormalization()(y))
+        x = Add()([x, y])
+    x = Lambda(lambda t: t[:, -1, :])(x)
+    x = Dense(64, activation="relu", kernel_regularizer=l2(0.001))(x)
+    model = Model(inp, Dense(n_out)(x))
+    model.compile(optimizer=tf.keras.optimizers.Adam(lr), loss="mae")
+    return model
+
+
+ARCH = {"cnn_lstm": ("CNN-LSTM", build_model), "tcn": ("TCN", build_tcn)}
+
+
 def run_fold(m, healthy, fold, r, seeds, args, out):
     idx = m.index
     pos = lambda t: int(idx.searchsorted(t))  # noqa: E731
@@ -159,7 +180,7 @@ def run_fold(m, healthy, fold, r, seeds, args, out):
     rows = []
     for seed in seeds:
         tf.keras.utils.set_random_seed(seed)
-        model = build_model(WIN, X_tr.shape[2], y_tr.shape[1], args.lr)
+        model = ARCH[args.arch][1](WIN, X_tr.shape[2], y_tr.shape[1], args.lr)
         hist = model.fit(X_tr, y_tr, epochs=args.epochs, batch_size=512, validation_data=(X_va, y_va),
                          verbose=2, callbacks=[
                              EarlyStopping(monitor="val_loss", patience=args.patience, restore_best_weights=True),
@@ -224,6 +245,7 @@ def main():
     ap.add_argument("--step", type=int, default=1, help="minutes per sample")
     ap.add_argument("--patience", type=int, default=15, help="EarlyStopping patience (epochs)")
     ap.add_argument("--save-val", action="store_true", help="also save predictions on all val windows")
+    ap.add_argument("--arch", choices=list(ARCH), default="cnn_lstm", help="stage-1 network")
     ap.add_argument("--config", default="w2_t1_fixed", help="config name for experiment_log.csv")
     ap.add_argument("--out", default=str(ROOT / "results/w2/t1"))
     args = ap.parse_args()
@@ -232,7 +254,7 @@ def main():
     HORIZONS = {k: v // STEP for k, v in HORIZONS.items()}
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    print(f"tensorflow {tf.__version__} | GPU: {tf.config.list_physical_devices('GPU')}")
+    print(f"tensorflow {tf.__version__} | GPU: {tf.config.list_physical_devices('GPU')} | arch: {args.arch}")
 
     raw = load_metropt3(RAW)
     frozen = find_frozen(raw)
@@ -261,7 +283,7 @@ def main():
     log = (res[res.subset == "healthy"].groupby(["fold", "seed", "horizon"])
            .agg(value=("skill_mae", "mean"), epochs=("epochs", "first")).reset_index())
     pd.DataFrame(dict(date=datetime.date.today(), commit=commit, config=args.config, fold=log.fold,
-                      seed=log.seed, stage=1, model="CNN-LSTM", metric_main="skill_MAE_vs_persist_" + log.horizon,
+                      seed=log.seed, stage=1, model=ARCH[args.arch][0], metric_main="skill_MAE_vs_persist_" + log.horizon,
                       value=log.value.round(4), notes="epochs=" + log.epochs.astype(str)
                       + f";stride={args.stride};lr={args.lr};y_scaler={args.y_scaler};window={args.window};step={STEP}"
                       + f";max_epochs={args.epochs};patience={args.patience}"

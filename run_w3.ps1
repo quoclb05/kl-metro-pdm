@@ -1,5 +1,5 @@
 # Reproduce all week-3 results from a clean checkout (G2 Q3). Commit first so every log row has a clean hash.
-# Stage 1 is long (about 4 h for windows 120 and 60): use -SkipStage1 to skip it.
+# Stage 1 is long (about 6-7 h: CNN-LSTM windows 120 and 60, TCN): use -SkipStage1 to skip it.
 # A failing step is logged and skipped; the overview at the end always runs, so the report frame stays complete.
 param([switch]$SkipStage1, [string]$Out = "results/w3_e8h")
 # All scripts write under $Out (env W3_RESULTS), so earlier results in results/w3 are never overwritten.
@@ -30,6 +30,9 @@ if (-not $SkipStage1) {
     Step "stage1_w60" @("scripts/w2_t1_stage1_fix.py", "--folds", "1", "2", "3", "4", "--seeds", "0", "1", "2", "--stride", "5",
                         "--lr", "1e-3", "--window", "60", "--epochs", "300", "--patience", "30",
                         "--config", "w3_t6_stage1_w60_e300p30", "--out", "$Out/t6_w60")
+    Step "stage1_tcn" @("scripts/w2_t1_stage1_fix.py", "--folds", "1", "2", "3", "4", "--seeds", "0", "1", "2", "--stride", "5",
+                        "--lr", "1e-3", "--window", "120", "--epochs", "300", "--patience", "30", "--arch", "tcn",
+                        "--config", "w3_t6_stage1_tcn_e300p30", "--out", "$Out/t6_tcn")
 }
 foreach ($h in "1h", "3h", "6h") {
     Step "t2a_$h" @("scripts/w3_t2a_residual_detectors.py", "--horizon", $h)
@@ -39,6 +42,7 @@ Step "t2c_3h" @("scripts/w3_t2c_tune_residual.py", "--horizon", "3h")
 foreach ($h in "1h", "3h", "6h") { Step "t2d_$h" @("scripts/w3_t2d_supervised.py", "--horizon", $h) }
 Step "t7_cycle_forecast" @("scripts/w3_t7_cycle_forecast.py")
 Step "t6_lgbm_dm" @("scripts/w3_t6_lgbm_dm.py")
+if (-not $SkipStage1) { Step "t6_tcn_dm" @("scripts/w3_t6_tcn_dm.py") }
 Step "overview" @("scripts/w3_overview.py")
 
 if ($failed) { Write-Host "`nFailed steps: $($failed -join ', ')" -ForegroundColor Red }
