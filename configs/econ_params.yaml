@@ -1,0 +1,45 @@
+# Economic parameters v0 (G1 Appendix A, eq. 1'-3'; G3 2.4). USD 2025, hours.
+# status: observed | literature | placeholder. Placeholders only let the code run: replace before reporting.
+# dist: fixed {value} | uniform {low, high} | triangular {low, mode, high} | pert {low, mode, high}
+#       | lognormal {median, gsd} | beta {a, b}
+params:
+  VTTS:   {meaning: value of travel time (USD per person-hour), status: placeholder,
+           porto: {dist: pert, low: 5, mode: 10, high: 20}, hcmc: {dist: pert, low: 1, mode: 2.5, high: 5}}
+  w_s:    {meaning: weight of time stuck on a stopped train, status: placeholder,
+           porto: {dist: uniform, low: 2, high: 4}, hcmc: {dist: uniform, low: 2, high: 4}}
+  w_w:    {meaning: weight of waiting time, status: placeholder,
+           porto: {dist: uniform, low: 1.5, high: 2.5}, hcmc: {dist: uniform, low: 1.5, high: 2.5}}
+  N_on:   {meaning: passengers on the failed train, status: placeholder,
+           porto: {dist: pert, low: 50, mode: 150, high: 300}, hcmc: {dist: pert, low: 100, mode: 300, high: 930}}
+  N_trip: {meaning: passengers per trip, status: observed,
+           porto: {dist: fixed, value: 243}, hcmc: {dist: fixed, value: 256}}
+  h:      {meaning: headway (h), status: placeholder,
+           porto: {dist: uniform, low: 0.1, high: 0.25}, hcmc: {dist: uniform, low: 0.1, high: 0.25}}
+  D_str:  {meaning: time stuck on the failed train (h), status: placeholder,
+           porto: {dist: pert, low: 0.25, mode: 0.5, high: 1.5}, hcmc: {dist: pert, low: 0.25, mode: 0.5, high: 1.5}}
+  N_blk:  {meaning: passengers delayed behind the blockage, status: placeholder,
+           porto: {dist: pert, low: 200, mode: 600, high: 2000}, hcmc: {dist: pert, low: 200, mode: 600, high: 2000}}
+  D_blk:  {meaning: blockage delay per delayed passenger (h), status: placeholder,
+           porto: {dist: pert, low: 0.1, mode: 0.25, high: 0.75}, hcmc: {dist: pert, low: 0.1, mode: 0.25, high: 0.75}}
+  K:      {meaning: trips cancelled after an in-service failure, status: placeholder,
+           porto: {dist: pert, low: 2, mode: 6, high: 20}, hcmc: {dist: pert, low: 2, mode: 6, high: 20}}
+  K_PM:   {meaning: trips cancelled by a planned withdrawal (policy a), status: placeholder,
+           porto: {dist: pert, low: 0, mode: 2, high: 8}, hcmc: {dist: pert, low: 0, mode: 2, high: 8}}
+  T_act:  {meaning: time to withdraw the train after an alert (h), status: literature,
+           porto: {dist: triangular, low: 1, mode: 2, high: 3}, hcmc: {dist: triangular, low: 1, mode: 2, high: 3}}
+  T_eod:  {meaning: time from alert to end of service (h; policy b), status: placeholder,
+           porto: {dist: uniform, low: 0, high: 18}, hcmc: {dist: uniform, low: 0, high: 18}}
+  C_op:   {meaning: rescue and unplanned repair after an in-service failure, status: placeholder,
+           porto: {dist: lognormal, median: 5000, gsd: 2}, hcmc: {dist: lognormal, median: 5000, gsd: 2}}
+  C_corr: {meaning: corrective repair of a leak found without stoppage, status: placeholder,
+           porto: {dist: lognormal, median: 1500, gsd: 2}, hcmc: {dist: lognormal, median: 1500, gsd: 2}}
+  C_PM:   {meaning: planned repair after a true alert, status: placeholder,
+           porto: {dist: lognormal, median: 1000, gsd: 2}, hcmc: {dist: lognormal, median: 1000, gsd: 2}}
+  C_insp: {meaning: inspection after an alert (false alarm), status: placeholder,
+           porto: {dist: lognormal, median: 300, gsd: 2}, hcmc: {dist: lognormal, median: 300, gsd: 2}}
+  C_wear: {meaning: compressor wear per hour at full duty, status: placeholder,
+           porto: {dist: lognormal, median: 20, gsd: 2}, hcmc: {dist: lognormal, median: 20, gsd: 2}}
+  C_comp: {meaning: compressor overhaul or replacement, status: placeholder,
+           porto: {dist: lognormal, median: 20000, gsd: 2}, hcmc: {dist: lognormal, median: 20000, gsd: 2}}
+  q_esc:  {meaning: P(escalation to in-service failure) if undetected over the whole acute phase, status: literature,
+           porto: {dist: beta, a: 2, b: 4}, hcmc: {dist: beta, a: 2, b: 4}}
