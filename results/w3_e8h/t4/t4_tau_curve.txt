@@ -1,0 +1,2 @@
+Hình. Độ nhạy của quy tắc tỷ lệ chạy máy nén 60 phút theo ngưỡng, tập kiểm tra gộp 4 fold, mốc sự cố chính thức. Trái: ngưỡng tuyệt đối (đường đứt: τ = 0,5 đặt trước); phải: ngưỡng so với trung vị 7 ngày trước đó. (b), (f): thang log; đường chấm: ngân sách 1 báo giả/30 ngày và yêu cầu L_func ≥ 2 giờ. L_onset bị chặn ở 6 giờ.
+Nguồn: tác giả tính từ MetroPT-3 (Davari et al., 2023). Script: scripts/w3_t4_tau_curve.py

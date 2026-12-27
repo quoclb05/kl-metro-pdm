@@ -1,0 +1,2 @@
+Hình. Đặc trưng mức chu kỳ máy nén từ 01/02 đến 20/04/2020 (giai đoạn của Fold 1), trung vị mỗi 6 giờ. Đường đứng nét đứt: bắt đầu validation và bắt đầu tập kiểm tra của Fold 1.
+Nguồn: tác giả tính từ MetroPT-3 (Davari et al., 2023). Script: scripts/w3_t5_run_profiles.py

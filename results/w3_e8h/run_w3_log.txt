@@ -1,0 +1,87 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261222093134
+Username: QLO\Qlo
+RunAs User: QLO\Qlo
+Configuration Name: 
+Machine: QLO (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\run_w3.ps1
+Process ID: 28908
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+=== 09:31:34 pytest ===
+
+
+=== 09:31:40 w3_t1_rerun_t4 ===
+
+
+=== 09:31:51 w3_t5_run_profiles ===
+
+
+=== 09:32:00 w3_t4_tau_curve ===
+
+
+=== 09:32:17 w3_t2b_cycle_detectors ===
+
+
+=== 09:38:35 stage1 ===
+
+
+=== 11:54:28 t6_convergence ===
+
+
+=== 11:54:31 stage1_w60 ===
+
+
+=== 12:55:12 t2a_1h ===
+
+
+=== 12:56:00 t2a_1h_exp ===
+
+
+=== 12:56:57 t2a_3h ===
+
+
+=== 12:57:40 t2a_3h_exp ===
+
+
+=== 12:58:32 t2a_6h ===
+
+
+=== 12:59:18 t2a_6h_exp ===
+
+
+=== 13:00:12 t2c_3h ===
+
+
+=== 13:02:45 t2d_1h ===
+
+
+=== 13:04:11 t2d_3h ===
+
+
+=== 13:05:52 t2d_6h ===
+
+
+=== 13:07:41 t7_cycle_forecast ===
+
+
+=== 13:09:23 t6_lgbm_dm ===
+
+
+=== 13:09:57 overview ===
+
+
+All steps done.
+**********************
+Windows PowerShell transcript end
+End time: 20261222130958
+**********************

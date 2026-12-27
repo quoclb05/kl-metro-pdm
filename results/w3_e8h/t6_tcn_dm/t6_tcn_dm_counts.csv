@@ -1,0 +1,4 @@
+horizon,tcn_better,sig_tcn,sig_cnn,sig_tcn_nonoverlap,sig_cnn_nonoverlap,tests
+1h,57,41,30,35,22,96
+3h,48,29,23,22,18,96
+6h,50,28,24,14,17,96

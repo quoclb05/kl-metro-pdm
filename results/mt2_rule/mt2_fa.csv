@@ -1,0 +1,9 @@
+period,detector,n_episodes,n_fa,data_days,fa_per_30d
+all,duty60>=0.5,2,0,81.65,0.0
+all,LPS_inservice_x10,4,1,81.65,0.37
+all,LPS_inservice_x30,5,1,81.65,0.37
+all,LPS_inservice_x60,4,0,81.65,0.0
+from 2022-06-01,duty60>=0.5,2,0,51.15,0.0
+from 2022-06-01,LPS_inservice_x10,4,1,51.15,0.59
+from 2022-06-01,LPS_inservice_x30,5,1,51.15,0.59
+from 2022-06-01,LPS_inservice_x60,4,0,51.15,0.0

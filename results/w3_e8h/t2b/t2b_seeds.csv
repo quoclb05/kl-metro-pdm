@@ -1,0 +1,12 @@
+detector,detected,fa_fold1,fa_fold2_4,lead4_h
+IForest_s0,3,88,2,7.13
+IForest_s1,3,92,0,1.95
+IForest_s2,3,101,0,0.87
+IForest_s3,3,84,0,1.95
+IForest_s4,3,80,0,1.83
+AE_s0,3,87,0,1.43
+AE_s1,3,118,1,2.07
+AE_s2,2,154,2,1.75
+LOF_s0,1,134,0,
+LOF_s1,1,134,0,
+LOF_s2,1,134,0,
