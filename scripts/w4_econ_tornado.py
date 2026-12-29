@@ -1,8 +1,8 @@
 """W4 T4: one-at-a-time sensitivity (tornado) of net benefit, to pick the parameters worth sourcing (G4 5, Q5a).
 
 Each parameter is fixed at its P5 and at its P95 while the others keep their Monte Carlo draws; the bar is the
-median net benefit (econ v0.1, eq. 3'). Ranking: swing / largest swing, averaged over policies and fold sets.
-Run from repo root (W3_RESULTS=results/w3_e8h):  python scripts/w4_econ_tornado.py --out results/econ_v0.1/tornado_porto
+median net benefit (econ v0.2, eq. 3'). Ranking: swing / largest swing, averaged over policies and fold sets.
+Run from repo root (W3_RESULTS=results/w3_e8h):  python scripts/w4_econ_tornado.py --out results/econ_v0.2/tornado_porto
 """
 import argparse
 import sys
@@ -17,27 +17,28 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from scripts.w4_econ_mc import load_outcomes  # noqa: E402
+from scripts.w4_econ_mc import alerts, load_outcomes  # noqa: E402
 from src.econ import costs, params  # noqa: E402
 from src.log import log_runs  # noqa: E402
 from src.viz import style  # noqa: E402
 
+CONFIG = ROOT / "configs/econ_params.yaml"
 BASELINE = "LPS_inservice_x30"
 CASES = [(p, f) for p in "ab" for f in ([2, 3, 4], [1, 2, 3, 4])]
 POLICY = {"a": "Chính sách a (rút tàu ngay)", "b": "Chính sách b (cuối ngày)"}
 LABELS = {"VTTS": "Giá trị thời gian", "w_s": "Trọng số kẹt tàu", "w_w": "Trọng số chờ", "N_on": "Khách trên tàu hỏng",
           "N_trip": "Khách mỗi chuyến", "h": "Giãn cách", "D_str": "Thời gian kẹt", "N_blk": "Khách bị chặn",
           "D_blk": "Trễ do chặn", "K": "Chuyến hủy do sự cố", "K_PM": "Chuyến hủy khi rút tàu",
-          "T_act": "Thời gian rút tàu", "T_eod": "Chờ đến hết ngày", "C_op": "Cứu hộ, sửa đột xuất",
+          "T_act": "Thời gian rút tàu", "C_op": "Cứu hộ, sửa đột xuất",
           "C_corr": "Sửa rò khí", "C_PM": "Sửa có kế hoạch", "C_insp": "Kiểm tra sau báo giả",
           "C_wear": "Hao mòn máy nén", "C_comp": "Thay, đại tu máy nén", "q_esc": "Xác suất leo thang"}
 
 
-def tornado(p, detector, policy, folds):
+def tornado(p, hours, detector, policy, folds):
     ev, fa = load_outcomes("official", folds)
     base = ev[ev.detector == BASELINE].set_index(["fold", "id"])
-    lead = ev[ev.detector == detector].set_index(["fold", "id"]).lead.reindex(base.index).to_numpy()
-    args = (base.d_h.to_numpy(), base.lead.to_numpy(), lead, fa.loc[detector, "n_fa"], policy)
+    det = ev[ev.detector == detector].set_index(["fold", "id"]).reindex(base.index)
+    args = (base.d_h.to_numpy(), alerts(base, hours), alerts(det, hours), fa.loc[detector, "n_fa"], policy)
     mid = np.median(costs.net_benefit(p, *args))
     rows = []
     for k, v in p.items():
@@ -83,9 +84,10 @@ def main():
     if out.exists() and any(out.iterdir()):
         sys.exit(f"{out} is not empty; choose another --out")
 
-    table = params.load(ROOT / "configs/econ_params.yaml")
+    table = params.load(CONFIG)
     p = params.sample(table, args.site, args.n, seed=0)
-    t = pd.concat([tornado(p, args.detector, pol, f) for pol, f in CASES], ignore_index=True)
+    hours = params.service_hours(CONFIG, args.site)
+    t = pd.concat([tornado(p, hours, args.detector, pol, f) for pol, f in CASES], ignore_index=True)
     rank = t.groupby("param").rel_swing.agg(["mean", "max"]).sort_values("mean", ascending=False)
     rank.insert(0, "status", [table[k]["status"] for k in rank.index])
 
@@ -94,7 +96,7 @@ def main():
     rank.round(3).to_csv(out / "ranking.csv")
     plot(t, list(rank.index[:args.top]), out, f"{args.detector}, {args.site}")
     log_runs([dict(fold="all", seed=0, stage="econ", model=args.detector, metric_main=f"rel_swing_{k}", value=round(v, 3))
-              for k, v in rank["mean"].items()], "w4_econ_tornado", f"site={args.site};n={args.n};P5-P95;median NB")
+              for k, v in rank["mean"].items()], "w4_econ_tornado_v0.2", f"site={args.site};n={args.n};P5-P95;median NB")
     print(rank.round(2).to_string())
     print(f"Saved -> {out}")
 

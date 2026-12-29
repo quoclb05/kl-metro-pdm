@@ -1,0 +1,18 @@
+# Branch A, one attempt (G4 section 2). Fixed before the test run; not changed after seeing the result.
+# Disclosure: MetroPT-3 test folds were already used in weeks 1-4, including the detectors below without this alert policy.
+criterion:                    # official events, folds 2-4, must hold for every seed
+  early_min_h: 0.5            # L_onset >= 30 min ...
+  early_events: 2             # ... on at least 2 of 3 events
+  max_fa_per_30d: 1.0         # pooled over folds 2-4
+primary: AE_lgbm              # AE named in G4; LightGBM is the main stage-1 model (G4 3.3)
+secondary: [AE_cnn, IForest_lgbm, IForest_cnn]
+horizon: 3h
+seeds: [0, 1, 2]
+grid:
+  k_of_n: [[1, 1], [15, 30], [30, 60], [60, 120]]   # minutes above threshold
+  cooldown_h: [24]    # no new alert for 24 h after an alert (train inspected); preset, because validation has no
+                      # false alarm left to choose it (a validation-only trial with 0/12/24 h always picked 0)
+# Per fold k, on the second halves of validation 1..k only: keep settings within the FA budget, then rank by
+# early events, timely events, total L_func, fewer FA, lower threshold, shorter window.
+fa_budget_per_30d: 1.0
+if_passed: confirm on the MetroPT-2 air leak; branch B stays the main result either way

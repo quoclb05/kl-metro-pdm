@@ -8,6 +8,12 @@ def load(path):
         return yaml.safe_load(f)["params"]
 
 
+def service_hours(path, site):
+    """(start, end) of service, clock hours."""
+    with open(path, encoding="utf-8") as f:
+        return yaml.safe_load(f)["service_hours"][site]
+
+
 def draw(spec, n, rng):
     d = spec["dist"]
     if d == "fixed":

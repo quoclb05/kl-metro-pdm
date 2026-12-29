@@ -1,8 +1,12 @@
-# Economic parameters v0 (G1 Appendix A, eq. 1'-3'; G3 2.4). USD 2025, hours.
+# Economic parameters v0.2 (G1 Appendix A, eq. 1'-3'; G3 2.4). USD 2025, hours.
 # status: observed | literature | own_data (estimated from the thesis data) | requirement (operational
-# requirement, not an observed time) | placeholder. Placeholders only let the code run: replace before reporting.
+# requirement, not an observed time) | derived (from published operating figures) | placeholder.
+# Placeholders only let the code run: replace before reporting.
 # dist: fixed {value} | uniform {low, high} | triangular {low, mode, high} | pert {low, mode, high}
 #       | lognormal {median, gsd} | beta {a, b}
+# Clock hours [start, end]; end is past midnight. Regular timetable, not checked for the 2020 incident dates.
+# hcmc: add before running that site.
+service_hours: {porto: [6, 1]}
 params:
   VTTS:   {meaning: value of travel time (USD per person-hour), status: placeholder,
            porto: {dist: pert, low: 5, mode: 10, high: 20}, hcmc: {dist: pert, low: 1, mode: 2.5, high: 5}}
@@ -24,12 +28,11 @@ params:
            porto: {dist: pert, low: 0.1, mode: 0.25, high: 0.75}, hcmc: {dist: pert, low: 0.1, mode: 0.25, high: 0.75}}
   K:      {meaning: trips cancelled after an in-service failure, status: placeholder,
            porto: {dist: pert, low: 2, mode: 6, high: 20}, hcmc: {dist: pert, low: 2, mode: 6, high: 20}}
-  K_PM:   {meaning: trips cancelled by a planned withdrawal (policy a), status: placeholder,
+  # 26 trips per train-day (Veloso et al., 2022) over 19 h = 1.4 trips/h: 2 trips = 1.5 h, 8 trips = 6 h without a spare
+  K_PM:   {meaning: trips cancelled by a planned withdrawal (policy a), status: derived,
            porto: {dist: pert, low: 0, mode: 2, high: 8}, hcmc: {dist: pert, low: 0, mode: 2, high: 8}}
   T_act:  {meaning: time to withdraw the train after an alert (h), status: requirement,
            porto: {dist: triangular, low: 1, mode: 2, high: 3}, hcmc: {dist: triangular, low: 1, mode: 2, high: 3}}
-  T_eod:  {meaning: time from alert to end of service (h; policy b), status: placeholder,
-           porto: {dist: uniform, low: 0, high: 18}, hcmc: {dist: uniform, low: 0, high: 18}}
   C_op:   {meaning: rescue and unplanned repair after an in-service failure, status: placeholder,
            porto: {dist: lognormal, median: 5000, gsd: 2}, hcmc: {dist: lognormal, median: 5000, gsd: 2}}
   C_corr: {meaning: corrective repair of a leak found without stoppage, status: placeholder,
@@ -40,7 +43,10 @@ params:
            porto: {dist: lognormal, median: 300, gsd: 2}, hcmc: {dist: lognormal, median: 300, gsd: 2}}
   C_wear: {meaning: compressor wear per hour at full duty, status: placeholder,
            porto: {dist: lognormal, median: 20, gsd: 2}, hcmc: {dist: lognormal, median: 20, gsd: 2}}
-  C_comp: {meaning: compressor overhaul or replacement, status: placeholder,
-           porto: {dist: lognormal, median: 20000, gsd: 2}, hcmc: {dist: lognormal, median: 20000, gsd: 2}}
+  # low: overhaul, VRE IFB 024-009 (2024), USD 190,000 / 20 units; high: new unit, WMATA (2009), USD 5,893,860 / 182
+  # units x 1.5 (CPI factor to be checked); VRE IFB 025-009 (2025) bids for new units: USD 36,500 and 38,000
+  C_comp: {meaning: compressor overhaul or replacement, status: literature,
+           porto: {dist: uniform, low: 9500, high: 49000}, hcmc: {dist: uniform, low: 9500, high: 49000}}
+  # 1 of 4 incidents in MetroPT-3; sensitivity Beta(4, 5) adds 2 of 3 in MetroPT 2022 (Veloso et al., 2022)
   q_esc:  {meaning: P(escalation to in-service failure) if undetected over the whole acute phase, status: own_data,
            porto: {dist: beta, a: 2, b: 4}, hcmc: {dist: beta, a: 2, b: 4}}

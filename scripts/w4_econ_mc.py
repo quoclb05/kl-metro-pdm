@@ -1,9 +1,9 @@
-"""Econ v0.1: Monte Carlo of CF, CTP, CFA (RQ2) and net benefit of adding each detector to LPS (eq. 3', G4 3.6).
+"""Econ v0.2: Monte Carlo of CF, CTP, CFA (RQ2) and net benefit of adding each detector to LPS (eq. 3', G4 3.6).
 
 Detector outcomes come from the event tables behind main table v1 (official events, 3 h residuals).
 Parameters are in configs/econ_params.yaml; placeholders are listed in the output and must be replaced.
 Run from repo root:  python scripts/w4_econ_mc.py --policy a --folds 2 3 4
--> results/econ_v0.1/<site>_<policy>_F2-4/
+-> results/econ_v0.2/<site>_<policy>_F2-4/   (--q-esc 4 5: sensitivity on the escalation probability)
 """
 import argparse
 import sys
@@ -50,6 +50,11 @@ def load_outcomes(events_def, folds):
     return ev, fa[~fa.index.duplicated()]
 
 
+def alerts(g, hours):
+    """(L_func, hours to end of service) of each incident."""
+    return list(zip(g.lead, costs.hours_to_close(pd.to_datetime(g.t_a), *hours)))
+
+
 def qs(x):
     return dict(zip([f"P{q}" for q in Q], np.percentile(x, Q)))
 
@@ -64,15 +69,21 @@ def main():
     ap.add_argument("--n", type=int, default=100_000)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--params", default=str(ROOT / "configs/econ_params.yaml"))
+    ap.add_argument("--q-esc", type=float, nargs=2, default=None, metavar=("A", "B"), help="Beta(A, B) for q_esc")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
     tag = f"F{min(args.folds)}-{max(args.folds)}"
-    out = Path(args.out or ROOT / f"results/econ_v0.1/{args.site}_{args.policy}_{tag}")
+    q = "q_esc~Beta({:g},{:g})".format(*args.q_esc) if args.q_esc else "q_esc~config"
+    sfx = "_qesc{:g}-{:g}".format(*args.q_esc) if args.q_esc else ""
+    out = Path(args.out or ROOT / f"results/econ_v0.2/{args.site}_{args.policy}_{tag}{sfx}")
     if out.exists() and any(out.iterdir()):
         sys.exit(f"{out} is not empty; choose another --out")
     out.mkdir(parents=True)
 
     table = params.load(args.params)
+    hours = params.service_hours(args.params, args.site)
+    if args.q_esc:
+        table["q_esc"][args.site] = dict(dist="beta", a=args.q_esc[0], b=args.q_esc[1])
     ph = params.placeholders(table)
     p = params.sample(table, args.site, args.n, args.seed)
 
@@ -99,7 +110,7 @@ def main():
         g = g.set_index(["fold", "id"]).reindex(keys)
         if g.outcome.isna().any() or det not in fa.index:
             continue
-        sav = costs.saving(p, d, base.lead.to_numpy(), g.lead.to_numpy(), args.policy)
+        sav = costs.saving(p, d, alerts(base, hours), alerts(g, hours), args.policy)
         n_fa = fa.loc[det, "n_fa"]
         nb = sav - n_fa * costs.cfa(p, args.policy)
         rows.append({"detector": det, "family": family(det), "detected": int(g.lead.notna().sum()),
@@ -116,10 +127,11 @@ def main():
 
     (out / "run_info.txt").write_text(
         f"site={args.site} policy={args.policy} baseline={args.baseline} folds={args.folds} "
-        f"events={args.events_def} n={args.n} seed={args.seed} W3={W3}\n"
+        f"events={args.events_def} n={args.n} seed={args.seed} {q} W3={W3}\n"
         f"placeholders ({len(ph)}): {', '.join(ph)}\n", encoding="utf-8")
     log_runs([dict(fold=tag, seed=args.seed, stage="econ", model=f, metric_main="nb_P50", value=v)
-              for f, v in fam.nb_P50.items()], "w4_econ_v0.1", f"site={args.site};policy={args.policy};n={args.n}")
+              for f, v in fam.nb_P50.items()], "w4_econ_v0.2",
+             f"site={args.site};policy={args.policy};n={args.n};{q}")
     if ph:
         print(f"WARNING: {len(ph)} placeholder parameters, results are not for reporting: {', '.join(ph)}")
     with pd.option_context("display.width", 200, "display.max_columns", 20):
