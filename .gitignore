@@ -24,3 +24,7 @@ Thumbs.db
 
 results/**/*.npz
 .pytest_cache/
+
+# Reports and literature notes live on Google Drive (G4 section 6)
+reports/
+references/

@@ -2205,3 +2205,55 @@ date,commit,config,fold,seed,stage,model,metric_main,value,notes
 2026-12-29,7524f45,w4_econ_tornado,all,0,econ,duty60>=0.5,rel_swing_T_act,0.032,site=porto;n=100000;P5-P95;median NB
 2026-12-29,7524f45,w4_econ_tornado,all,0,econ,duty60>=0.5,rel_swing_w_s,0.025,site=porto;n=100000;P5-P95;median NB
 2026-12-29,7524f45,w4_econ_tornado,all,0,econ,duty60>=0.5,rel_swing_N_trip,0.0,site=porto;n=100000;P5-P95;median NB
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,0,2,AE_lgbm,early,2,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,0,2,AE_lgbm,timely,3,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,0,2,AE_lgbm,fa_per_30d,2.93,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,0,2,AE_lgbm,passed,False,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,1,2,AE_lgbm,early,1,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,1,2,AE_lgbm,timely,2,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,1,2,AE_lgbm,fa_per_30d,7.34,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,1,2,AE_lgbm,passed,False,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,2,2,AE_lgbm,early,1,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,2,2,AE_lgbm,timely,3,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,2,2,AE_lgbm,fa_per_30d,1.76,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,2,2,AE_lgbm,passed,False,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,0,2,AE_cnn,early,0,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,0,2,AE_cnn,timely,2,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,0,2,AE_cnn,fa_per_30d,4.4,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,0,2,AE_cnn,passed,False,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,1,2,AE_cnn,early,0,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,1,2,AE_cnn,timely,2,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,1,2,AE_cnn,fa_per_30d,3.52,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,1,2,AE_cnn,passed,False,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,2,2,AE_cnn,early,0,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,2,2,AE_cnn,timely,2,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,2,2,AE_cnn,fa_per_30d,4.11,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,2,2,AE_cnn,passed,False,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,0,2,IForest_lgbm,early,1,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,0,2,IForest_lgbm,timely,3,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,0,2,IForest_lgbm,fa_per_30d,0.0,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,0,2,IForest_lgbm,passed,False,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,1,2,IForest_lgbm,early,0,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,1,2,IForest_lgbm,timely,2,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,1,2,IForest_lgbm,fa_per_30d,0.59,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,1,2,IForest_lgbm,passed,False,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,2,2,IForest_lgbm,early,0,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,2,2,IForest_lgbm,timely,2,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,2,2,IForest_lgbm,fa_per_30d,0.29,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,2,2,IForest_lgbm,passed,False,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,0,2,IForest_cnn,early,0,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,0,2,IForest_cnn,timely,2,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,0,2,IForest_cnn,fa_per_30d,1.76,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,0,2,IForest_cnn,passed,False,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,1,2,IForest_cnn,early,0,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,1,2,IForest_cnn,timely,2,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,1,2,IForest_cnn,fa_per_30d,0.88,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,1,2,IForest_cnn,passed,False,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,2,2,IForest_cnn,early,0,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,2,2,IForest_cnn,timely,2,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,2,2,IForest_cnn,fa_per_30d,4.4,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t6_branch_a,F2-4,2,2,IForest_cnn,passed,False,configs/w4_branch_a.yaml;official
+2026-12-29,96c686c,w4_t7_oil_rule,F2-4,0,2,oil_max30>72.16,timely,3.0,"threshold from Jakobs et al., MetroPT-2; official"
+2026-12-29,96c686c,w4_t7_oil_rule,F2-4,0,2,oil_max30>72.16,early,3.0,"threshold from Jakobs et al., MetroPT-2; official"
+2026-12-29,96c686c,w4_t7_oil_rule,F2-4,0,2,oil_max30>72.16,fa_per_30d,81.58,"threshold from Jakobs et al., MetroPT-2; official"
+2026-12-29,96c686c,w4_t7_oil_rule,F2-4,0,2,oil_max30>72.16,fa_per_30d_F14,75.24,"threshold from Jakobs et al., MetroPT-2; official"

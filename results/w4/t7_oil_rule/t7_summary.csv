@@ -1,0 +1,6 @@
+detector,fold,events,detected,pre_onset,not_evaluable,L_onset_h,L_func_h,n_fa,data_days,timely_1h,timely_2h,timely_3h,fa_per_30d
+oil_max30>72.16,1,1,1,0,0,-,23.07,82,41.3,1,1,1,
+oil_max30>72.16,2,1,1,1,0,6.00,12.50,14,28.8,1,1,1,
+oil_max30>72.16,3,1,1,1,0,5.42,57.92,15,7.2,1,1,1,
+oil_max30>72.16,4,1,1,1,0,6.00,10.50,249,66.2,1,1,1,
+oil_max30>72.16,pooled,4,4,3,0,,,360,143.5,4,4,4,75.24
