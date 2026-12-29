@@ -2053,3 +2053,105 @@ date,commit,config,fold,seed,stage,model,metric_main,value,notes
 2026-12-29,7723477,w3_t2a_residual,pooled,0-1-2,2,LOF|res3h|official,fa_fold1_mean,29.667,horizon=3h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k;stage1=../w4/t6_lgbm_pred
 2026-12-29,7723477,w3_t2a_residual,pooled,0-1-2,2,LOF|res3h|official,fa_fold2_4_mean,1.333,horizon=3h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k;stage1=../w4/t6_lgbm_pred
 2026-12-29,7723477,w3_t2a_residual,pooled,0-1-2,2,LOF|res3h|official,lead4_h_mean,,horizon=3h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k;stage1=../w4/t6_lgbm_pred
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,AE / CNN-LSTM,detected,4.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,AE / CNN-LSTM,timely,4.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,AE / CNN-LSTM,early,1.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,AE / CNN-LSTM,med_L_onset,0.117,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,AE / CNN-LSTM,med_L_func,12.533,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,AE / CNN-LSTM,fa_per_30d,13.38,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,AE / LightGBM,detected,4.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,AE / LightGBM,timely,4.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,AE / LightGBM,early,2.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,AE / LightGBM,med_L_onset,1.461,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,AE / LightGBM,med_L_func,11.419,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,AE / LightGBM,fa_per_30d,12.822,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,Duty rule,detected,4.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,Duty rule,timely,4.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,Duty rule,early,1.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,Duty rule,med_L_onset,-0.183,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,Duty rule,med_L_func,14.767,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,Duty rule,fa_per_30d,2.091,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,ECOD / CNN-LSTM,detected,3.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,ECOD / CNN-LSTM,timely,3.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,ECOD / CNN-LSTM,early,0.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,ECOD / CNN-LSTM,med_L_onset,0.003,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,ECOD / CNN-LSTM,med_L_func,14.567,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,ECOD / CNN-LSTM,fa_per_30d,22.091,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,ECOD / LightGBM,detected,3.667,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,ECOD / LightGBM,timely,3.667,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,ECOD / LightGBM,early,0.333,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,ECOD / LightGBM,med_L_onset,0.019,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,ECOD / LightGBM,med_L_func,11.867,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,ECOD / LightGBM,fa_per_30d,16.376,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,IForest / CNN-LSTM,detected,4.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,IForest / CNN-LSTM,timely,4.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,IForest / CNN-LSTM,early,1.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,IForest / CNN-LSTM,med_L_onset,0.111,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,IForest / CNN-LSTM,med_L_func,10.589,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,IForest / CNN-LSTM,fa_per_30d,10.314,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,IForest / LightGBM,detected,3.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,IForest / LightGBM,timely,3.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,IForest / LightGBM,early,0.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,IForest / LightGBM,med_L_onset,0.011,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,IForest / LightGBM,med_L_func,14.567,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,IForest / LightGBM,fa_per_30d,4.39,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,LPS in service,detected,1.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,LPS in service,timely,0.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,LPS in service,early,0.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,LPS in service,med_L_onset,-2.85,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,LPS in service,med_L_func,1.65,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F1-4,mean,2,LPS in service,fa_per_30d,1.882,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,AE / CNN-LSTM,detected,3.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,AE / CNN-LSTM,timely,3.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,AE / CNN-LSTM,early,1.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,AE / CNN-LSTM,med_L_onset,0.117,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,AE / CNN-LSTM,med_L_func,10.5,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,AE / CNN-LSTM,fa_per_30d,4.892,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,AE / LightGBM,detected,3.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,AE / LightGBM,timely,3.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,AE / LightGBM,early,2.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,AE / LightGBM,med_L_onset,1.461,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,AE / LightGBM,med_L_func,8.272,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,AE / LightGBM,fa_per_30d,8.513,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,Duty rule,detected,3.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,Duty rule,timely,3.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,Duty rule,early,1.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,Duty rule,med_L_onset,-0.183,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,Duty rule,med_L_func,6.45,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,Duty rule,fa_per_30d,0.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,ECOD / CNN-LSTM,detected,2.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,ECOD / CNN-LSTM,timely,2.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,ECOD / CNN-LSTM,early,0.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,ECOD / CNN-LSTM,med_L_onset,0.003,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,ECOD / CNN-LSTM,med_L_func,29.503,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,ECOD / CNN-LSTM,fa_per_30d,0.685,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,ECOD / LightGBM,detected,2.667,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,ECOD / LightGBM,timely,2.667,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,ECOD / LightGBM,early,0.333,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,ECOD / LightGBM,med_L_onset,0.019,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,ECOD / LightGBM,med_L_func,14.142,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,ECOD / LightGBM,fa_per_30d,0.391,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,IForest / CNN-LSTM,detected,3.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,IForest / CNN-LSTM,timely,3.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,IForest / CNN-LSTM,early,1.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,IForest / CNN-LSTM,med_L_onset,0.111,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,IForest / CNN-LSTM,med_L_func,6.611,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,IForest / CNN-LSTM,fa_per_30d,0.391,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,IForest / LightGBM,detected,2.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,IForest / LightGBM,timely,2.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,IForest / LightGBM,early,0.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,IForest / LightGBM,med_L_onset,0.011,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,IForest / LightGBM,med_L_func,29.511,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,IForest / LightGBM,fa_per_30d,0.098,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,LPS in service,detected,1.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,LPS in service,timely,0.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,LPS in service,early,0.0,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,LPS in service,med_L_onset,-2.85,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,LPS in service,med_L_func,1.65,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,LPS in service,fa_per_30d,2.055,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,XGBOD / CNN-LSTM,detected,2.333,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,XGBOD / CNN-LSTM,timely,2.333,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,XGBOD / CNN-LSTM,early,1.667,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,XGBOD / CNN-LSTM,med_L_onset,4.911,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,XGBOD / CNN-LSTM,med_L_func,25.761,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,XGBOD / CNN-LSTM,fa_per_30d,31.409,official;horizon=3h;early>=30min;timely>=2h
