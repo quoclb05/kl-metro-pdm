@@ -2155,3 +2155,33 @@ date,commit,config,fold,seed,stage,model,metric_main,value,notes
 2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,XGBOD / CNN-LSTM,med_L_onset,4.911,official;horizon=3h;early>=30min;timely>=2h
 2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,XGBOD / CNN-LSTM,med_L_func,25.761,official;horizon=3h;early>=30min;timely>=2h
 2026-12-29,a6f1e5d,w4_t3_main_table,F2-4,mean,2,XGBOD / CNN-LSTM,fa_per_30d,31.409,official;horizon=3h;early>=30min;timely>=2h
+2026-12-29,b99c20a,w4_econ_v0.1,F2-4,0,econ,duty60>=0.5,nb_P50,29535.55,site=porto;policy=a;n=100000
+2026-12-29,b99c20a,w4_econ_v0.1,F2-4,0,econ,IForest_res3h_cnn,nb_P50,24042.93,site=porto;policy=a;n=100000
+2026-12-29,b99c20a,w4_econ_v0.1,F2-4,0,econ,ECOD_res3h_lgbm,nb_P50,20432.42,site=porto;policy=a;n=100000
+2026-12-29,b99c20a,w4_econ_v0.1,F2-4,0,econ,IForest_res3h_lgbm,nb_P50,17673.13,site=porto;policy=a;n=100000
+2026-12-29,b99c20a,w4_econ_v0.1,F2-4,0,econ,ECOD_res3h_cnn,nb_P50,12502.89,site=porto;policy=a;n=100000
+2026-12-29,b99c20a,w4_econ_v0.1,F2-4,0,econ,AE_res3h_cnn,nb_P50,-9243.9,site=porto;policy=a;n=100000
+2026-12-29,b99c20a,w4_econ_v0.1,F2-4,0,econ,AE_res3h_lgbm,nb_P50,-38383.99,site=porto;policy=a;n=100000
+2026-12-29,b99c20a,w4_econ_v0.1,F2-4,0,econ,XGBOD_res3h_cnn,nb_P50,-237304.51,site=porto;policy=a;n=100000
+2026-12-29,b99c20a,w4_econ_v0.1,F1-4,0,econ,duty60>=0.5,nb_P50,14083.25,site=porto;policy=a;n=100000
+2026-12-29,b99c20a,w4_econ_v0.1,F1-4,0,econ,IForest_res3h_lgbm,nb_P50,-25813.86,site=porto;policy=a;n=100000
+2026-12-29,b99c20a,w4_econ_v0.1,F1-4,0,econ,IForest_res3h_cnn,nb_P50,-84106.94,site=porto;policy=a;n=100000
+2026-12-29,b99c20a,w4_econ_v0.1,F1-4,0,econ,AE_res3h_lgbm,nb_P50,-109975.42,site=porto;policy=a;n=100000
+2026-12-29,b99c20a,w4_econ_v0.1,F1-4,0,econ,AE_res3h_cnn,nb_P50,-117002.62,site=porto;policy=a;n=100000
+2026-12-29,b99c20a,w4_econ_v0.1,F1-4,0,econ,ECOD_res3h_lgbm,nb_P50,-158558.06,site=porto;policy=a;n=100000
+2026-12-29,b99c20a,w4_econ_v0.1,F1-4,0,econ,ECOD_res3h_cnn,nb_P50,-231840.88,site=porto;policy=a;n=100000
+2026-12-29,b99c20a,w4_econ_v0.1,F2-4,0,econ,duty60>=0.5,nb_P50,14931.29,site=porto;policy=b;n=100000
+2026-12-29,b99c20a,w4_econ_v0.1,F2-4,0,econ,IForest_res3h_cnn,nb_P50,14161.05,site=porto;policy=b;n=100000
+2026-12-29,b99c20a,w4_econ_v0.1,F2-4,0,econ,ECOD_res3h_lgbm,nb_P50,13914.21,site=porto;policy=b;n=100000
+2026-12-29,b99c20a,w4_econ_v0.1,F2-4,0,econ,IForest_res3h_lgbm,nb_P50,13898.93,site=porto;policy=b;n=100000
+2026-12-29,b99c20a,w4_econ_v0.1,F2-4,0,econ,ECOD_res3h_cnn,nb_P50,13143.79,site=porto;policy=b;n=100000
+2026-12-29,b99c20a,w4_econ_v0.1,F2-4,0,econ,AE_res3h_cnn,nb_P50,11799.79,site=porto;policy=b;n=100000
+2026-12-29,b99c20a,w4_econ_v0.1,F2-4,0,econ,AE_res3h_lgbm,nb_P50,7646.47,site=porto;policy=b;n=100000
+2026-12-29,b99c20a,w4_econ_v0.1,F2-4,0,econ,XGBOD_res3h_cnn,nb_P50,-14616.59,site=porto;policy=b;n=100000
+2026-12-29,b99c20a,w4_econ_v0.1,F1-4,0,econ,duty60>=0.5,nb_P50,19192.64,site=porto;policy=b;n=100000
+2026-12-29,b99c20a,w4_econ_v0.1,F1-4,0,econ,IForest_res3h_lgbm,nb_P50,10067.54,site=porto;policy=b;n=100000
+2026-12-29,b99c20a,w4_econ_v0.1,F1-4,0,econ,IForest_res3h_cnn,nb_P50,2568.99,site=porto;policy=b;n=100000
+2026-12-29,b99c20a,w4_econ_v0.1,F1-4,0,econ,AE_res3h_cnn,nb_P50,1355.27,site=porto;policy=b;n=100000
+2026-12-29,b99c20a,w4_econ_v0.1,F1-4,0,econ,AE_res3h_lgbm,nb_P50,1286.27,site=porto;policy=b;n=100000
+2026-12-29,b99c20a,w4_econ_v0.1,F1-4,0,econ,ECOD_res3h_lgbm,nb_P50,-5488.11,site=porto;policy=b;n=100000
+2026-12-29,b99c20a,w4_econ_v0.1,F1-4,0,econ,ECOD_res3h_cnn,nb_P50,-13689.86,site=porto;policy=b;n=100000
