@@ -2016,3 +2016,40 @@ date,commit,config,fold,seed,stage,model,metric_main,value,notes
 2026-12-27,c49c04c,w3_t5_mask_ml,pooled,0-1-2,2,LOF_res3h|res3h|official,fa_per_30d_masked,12.12,horizon=3h;masked_runs=4;thresholds=standard masks
 2026-12-27,c49c04c,w3_t5_mask_ml,pooled,0-1-2,2,PCA_res3h|res3h|official,fa_per_30d,18.95,horizon=3h;masked_runs=4;thresholds=standard masks
 2026-12-27,c49c04c,w3_t5_mask_ml,pooled,0-1-2,2,PCA_res3h|res3h|official,fa_per_30d_masked,17.0,horizon=3h;masked_runs=4;thresholds=standard masks
+2026-12-29,7723477,w4_t3_lgbm_stage1,1,0,1,LightGBM,skill_MAE_vs_persist_3h,0.1613,window=120;stride=5;early_stop=val;saved_val_test_pred
+2026-12-29,7723477,w4_t3_lgbm_stage1,1,1,1,LightGBM,skill_MAE_vs_persist_3h,0.1564,window=120;stride=5;early_stop=val;saved_val_test_pred
+2026-12-29,7723477,w4_t3_lgbm_stage1,1,2,1,LightGBM,skill_MAE_vs_persist_3h,0.1608,window=120;stride=5;early_stop=val;saved_val_test_pred
+2026-12-29,7723477,w4_t3_lgbm_stage1,2,0,1,LightGBM,skill_MAE_vs_persist_3h,0.3528,window=120;stride=5;early_stop=val;saved_val_test_pred
+2026-12-29,7723477,w4_t3_lgbm_stage1,2,1,1,LightGBM,skill_MAE_vs_persist_3h,0.3542,window=120;stride=5;early_stop=val;saved_val_test_pred
+2026-12-29,7723477,w4_t3_lgbm_stage1,2,2,1,LightGBM,skill_MAE_vs_persist_3h,0.3545,window=120;stride=5;early_stop=val;saved_val_test_pred
+2026-12-29,7723477,w4_t3_lgbm_stage1,3,0,1,LightGBM,skill_MAE_vs_persist_3h,0.3341,window=120;stride=5;early_stop=val;saved_val_test_pred
+2026-12-29,7723477,w4_t3_lgbm_stage1,3,1,1,LightGBM,skill_MAE_vs_persist_3h,0.3284,window=120;stride=5;early_stop=val;saved_val_test_pred
+2026-12-29,7723477,w4_t3_lgbm_stage1,3,2,1,LightGBM,skill_MAE_vs_persist_3h,0.3297,window=120;stride=5;early_stop=val;saved_val_test_pred
+2026-12-29,7723477,w4_t3_lgbm_stage1,4,0,1,LightGBM,skill_MAE_vs_persist_3h,0.2964,window=120;stride=5;early_stop=val;saved_val_test_pred
+2026-12-29,7723477,w4_t3_lgbm_stage1,4,1,1,LightGBM,skill_MAE_vs_persist_3h,0.294,window=120;stride=5;early_stop=val;saved_val_test_pred
+2026-12-29,7723477,w4_t3_lgbm_stage1,4,2,1,LightGBM,skill_MAE_vs_persist_3h,0.2972,window=120;stride=5;early_stop=val;saved_val_test_pred
+2026-12-29,7723477,w3_t2a_residual,pooled,0-1-2,2,ECOD|res3h|official,detected_mean,3.667,horizon=3h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k;stage1=../w4/t6_lgbm_pred
+2026-12-29,7723477,w3_t2a_residual,pooled,0-1-2,2,ECOD|res3h|official,pre_onset_mean,1.667,horizon=3h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k;stage1=../w4/t6_lgbm_pred
+2026-12-29,7723477,w3_t2a_residual,pooled,0-1-2,2,ECOD|res3h|official,fa_fold1_mean,77.0,horizon=3h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k;stage1=../w4/t6_lgbm_pred
+2026-12-29,7723477,w3_t2a_residual,pooled,0-1-2,2,ECOD|res3h|official,fa_fold2_4_mean,1.333,horizon=3h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k;stage1=../w4/t6_lgbm_pred
+2026-12-29,7723477,w3_t2a_residual,pooled,0-1-2,2,ECOD|res3h|official,lead4_h_mean,0.655,horizon=3h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k;stage1=../w4/t6_lgbm_pred
+2026-12-29,7723477,w3_t2a_residual,pooled,0-1-2,2,PCA|res3h|official,detected_mean,4.0,horizon=3h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k;stage1=../w4/t6_lgbm_pred
+2026-12-29,7723477,w3_t2a_residual,pooled,0-1-2,2,PCA|res3h|official,pre_onset_mean,3.0,horizon=3h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k;stage1=../w4/t6_lgbm_pred
+2026-12-29,7723477,w3_t2a_residual,pooled,0-1-2,2,PCA|res3h|official,fa_fold1_mean,21.0,horizon=3h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k;stage1=../w4/t6_lgbm_pred
+2026-12-29,7723477,w3_t2a_residual,pooled,0-1-2,2,PCA|res3h|official,fa_fold2_4_mean,60.333,horizon=3h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k;stage1=../w4/t6_lgbm_pred
+2026-12-29,7723477,w3_t2a_residual,pooled,0-1-2,2,PCA|res3h|official,lead4_h_mean,2.857,horizon=3h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k;stage1=../w4/t6_lgbm_pred
+2026-12-29,7723477,w3_t2a_residual,pooled,0-1-2,2,IForest|res3h|official,detected_mean,3.0,horizon=3h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k;stage1=../w4/t6_lgbm_pred
+2026-12-29,7723477,w3_t2a_residual,pooled,0-1-2,2,IForest|res3h|official,pre_onset_mean,1.0,horizon=3h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k;stage1=../w4/t6_lgbm_pred
+2026-12-29,7723477,w3_t2a_residual,pooled,0-1-2,2,IForest|res3h|official,fa_fold1_mean,20.667,horizon=3h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k;stage1=../w4/t6_lgbm_pred
+2026-12-29,7723477,w3_t2a_residual,pooled,0-1-2,2,IForest|res3h|official,fa_fold2_4_mean,0.333,horizon=3h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k;stage1=../w4/t6_lgbm_pred
+2026-12-29,7723477,w3_t2a_residual,pooled,0-1-2,2,IForest|res3h|official,lead4_h_mean,,horizon=3h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k;stage1=../w4/t6_lgbm_pred
+2026-12-29,7723477,w3_t2a_residual,pooled,0-1-2,2,AE|res3h|official,detected_mean,4.0,horizon=3h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k;stage1=../w4/t6_lgbm_pred
+2026-12-29,7723477,w3_t2a_residual,pooled,0-1-2,2,AE|res3h|official,pre_onset_mean,2.667,horizon=3h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k;stage1=../w4/t6_lgbm_pred
+2026-12-29,7723477,w3_t2a_residual,pooled,0-1-2,2,AE|res3h|official,fa_fold1_mean,32.333,horizon=3h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k;stage1=../w4/t6_lgbm_pred
+2026-12-29,7723477,w3_t2a_residual,pooled,0-1-2,2,AE|res3h|official,fa_fold2_4_mean,29.0,horizon=3h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k;stage1=../w4/t6_lgbm_pred
+2026-12-29,7723477,w3_t2a_residual,pooled,0-1-2,2,AE|res3h|official,lead4_h_mean,1.463,horizon=3h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k;stage1=../w4/t6_lgbm_pred
+2026-12-29,7723477,w3_t2a_residual,pooled,0-1-2,2,LOF|res3h|official,detected_mean,0.667,horizon=3h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k;stage1=../w4/t6_lgbm_pred
+2026-12-29,7723477,w3_t2a_residual,pooled,0-1-2,2,LOF|res3h|official,pre_onset_mean,0.0,horizon=3h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k;stage1=../w4/t6_lgbm_pred
+2026-12-29,7723477,w3_t2a_residual,pooled,0-1-2,2,LOF|res3h|official,fa_fold1_mean,29.667,horizon=3h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k;stage1=../w4/t6_lgbm_pred
+2026-12-29,7723477,w3_t2a_residual,pooled,0-1-2,2,LOF|res3h|official,fa_fold2_4_mean,1.333,horizon=3h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k;stage1=../w4/t6_lgbm_pred
+2026-12-29,7723477,w3_t2a_residual,pooled,0-1-2,2,LOF|res3h|official,lead4_h_mean,,horizon=3h;drop=['DV_pressure'];smooth=10;fit=own val first half;thr=val second halves 1..k;stage1=../w4/t6_lgbm_pred
