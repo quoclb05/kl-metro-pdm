@@ -1,5 +1,6 @@
 # Economic parameters v0 (G1 Appendix A, eq. 1'-3'; G3 2.4). USD 2025, hours.
-# status: observed | literature | placeholder. Placeholders only let the code run: replace before reporting.
+# status: observed | literature | own_data (estimated from the thesis data) | requirement (operational
+# requirement, not an observed time) | placeholder. Placeholders only let the code run: replace before reporting.
 # dist: fixed {value} | uniform {low, high} | triangular {low, mode, high} | pert {low, mode, high}
 #       | lognormal {median, gsd} | beta {a, b}
 params:
@@ -25,7 +26,7 @@ params:
            porto: {dist: pert, low: 2, mode: 6, high: 20}, hcmc: {dist: pert, low: 2, mode: 6, high: 20}}
   K_PM:   {meaning: trips cancelled by a planned withdrawal (policy a), status: placeholder,
            porto: {dist: pert, low: 0, mode: 2, high: 8}, hcmc: {dist: pert, low: 0, mode: 2, high: 8}}
-  T_act:  {meaning: time to withdraw the train after an alert (h), status: literature,
+  T_act:  {meaning: time to withdraw the train after an alert (h), status: requirement,
            porto: {dist: triangular, low: 1, mode: 2, high: 3}, hcmc: {dist: triangular, low: 1, mode: 2, high: 3}}
   T_eod:  {meaning: time from alert to end of service (h; policy b), status: placeholder,
            porto: {dist: uniform, low: 0, high: 18}, hcmc: {dist: uniform, low: 0, high: 18}}
@@ -41,5 +42,5 @@ params:
            porto: {dist: lognormal, median: 20, gsd: 2}, hcmc: {dist: lognormal, median: 20, gsd: 2}}
   C_comp: {meaning: compressor overhaul or replacement, status: placeholder,
            porto: {dist: lognormal, median: 20000, gsd: 2}, hcmc: {dist: lognormal, median: 20000, gsd: 2}}
-  q_esc:  {meaning: P(escalation to in-service failure) if undetected over the whole acute phase, status: literature,
+  q_esc:  {meaning: P(escalation to in-service failure) if undetected over the whole acute phase, status: own_data,
            porto: {dist: beta, a: 2, b: 4}, hcmc: {dist: beta, a: 2, b: 4}}

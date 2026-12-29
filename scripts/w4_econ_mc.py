@@ -1,8 +1,9 @@
-"""Econ v0: Monte Carlo of CF, CTP, CFA (RQ2) and net benefit of each detector vs LPS (eq. 3').
+"""Econ v0.1: Monte Carlo of CF, CTP, CFA (RQ2) and net benefit of adding each detector to LPS (eq. 3', G4 3.6).
 
-Detector outcomes come from the W3 event tables (official events, folds 2-4 by default).
+Detector outcomes come from the event tables behind main table v1 (official events, 3 h residuals).
 Parameters are in configs/econ_params.yaml; placeholders are listed in the output and must be replaced.
-Run from repo root:  python scripts/w4_econ_mc.py   -> results/econ_v0/<site>_<policy>/
+Run from repo root:  python scripts/w4_econ_mc.py --policy a --folds 2 3 4
+-> results/econ_v0.1/<site>_<policy>_F2-4/
 """
 import argparse
 import sys
@@ -14,11 +15,16 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.econ import costs, params  # noqa: E402
+from src.log import log_runs  # noqa: E402
 from src.paths import W3  # noqa: E402
 
-SOURCES = [("t1/t4_events.csv", "t1/t4_summary.csv"),
-           ("t2a/t2a_events_3h.csv", "t2a/t2a_summary_3h.csv"),
-           ("t2a/t2a_events_1h.csv", "t2a/t2a_summary_1h.csv")]
+T2A = ("t2a_events_3h.csv", "t2a_summary_3h.csv")
+# (folder, events csv, summary csv, suffix that separates the two stage-1 models)
+SOURCES = [(W3 / "t1", "t4_events.csv", "t4_summary.csv", ""),
+           (W3 / "t2a", *T2A, "_cnn"),
+           (ROOT / "results/w4/t2a_lgbm", *T2A, "_lgbm"),
+           (W3 / "t2d", "t2d_events_3h.csv", "t2d_summary_3h.csv", "_cnn")]
+KEEP = ("duty60", "IForest", "AE", "ECOD", "XGBOD")  # rows of main table v1
 Q = [5, 50, 95]
 
 
@@ -29,8 +35,10 @@ def family(name):
 
 def load_outcomes(events_def, folds):
     ev, fa = [], []
-    for e_rel, s_rel in SOURCES:
-        e, s = pd.read_csv(W3 / e_rel), pd.read_csv(W3 / s_rel)
+    for folder, e_csv, s_csv, sfx in SOURCES:
+        e, s = pd.read_csv(folder / e_csv), pd.read_csv(folder / s_csv)
+        for df in (e, s):
+            df["detector"] = df.detector.str.replace("_res3h", f"_res3h{sfx}", regex=False)
         ev.append(e[(e.events_def == events_def) & e.fold.astype(str).isin(map(str, folds))])
         s = s[(s.events_def == events_def) & s.fold.astype(str).isin(map(str, folds))]
         fa.append(s.groupby("detector")[["n_fa", "data_days"]].sum())
@@ -58,7 +66,8 @@ def main():
     ap.add_argument("--params", default=str(ROOT / "configs/econ_params.yaml"))
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
-    out = Path(args.out or ROOT / f"results/econ_v0/{args.site}_{args.policy}")
+    tag = f"F{min(args.folds)}-{max(args.folds)}"
+    out = Path(args.out or ROOT / f"results/econ_v0.1/{args.site}_{args.policy}_{tag}")
     if out.exists() and any(out.iterdir()):
         sys.exit(f"{out} is not empty; choose another --out")
     out.mkdir(parents=True)
@@ -86,21 +95,21 @@ def main():
     hour.to_csv(out / "value_per_lead_hour.csv", index=False)
 
     rows = []
-    for det, g in ev.groupby("detector"):
+    for det, g in ev[ev.detector.str.startswith(KEEP)].groupby("detector"):
         g = g.set_index(["fold", "id"]).reindex(keys)
         if g.outcome.isna().any() or det not in fa.index:
             continue
         sav = costs.saving(p, d, base.lead.to_numpy(), g.lead.to_numpy(), args.policy)
-        extra_fa = fa.loc[det, "n_fa"] - fa.loc[args.baseline, "n_fa"]
-        nb = sav - extra_fa * costs.cfa(p, args.policy)
+        n_fa = fa.loc[det, "n_fa"]
+        nb = sav - n_fa * costs.cfa(p, args.policy)
         rows.append({"detector": det, "family": family(det), "detected": int(g.lead.notna().sum()),
-                     "extra_fa": extra_fa, "mean_nb": nb.mean(), **{f"nb_{k}": v for k, v in qs(nb).items()},
+                     "n_fa": n_fa, "mean_nb": nb.mean(), **{f"nb_{k}": v for k, v in qs(nb).items()},
                      "p_nb_pos": (nb > 0).mean(), "nb_per_30d_P50": np.median(nb) * 30 / days,
                      "breakeven_fa_P50": np.median(sav / costs.cfa(p, args.policy))})
     nb = pd.DataFrame(rows)
     nb.to_csv(out / "net_benefit.csv", index=False)
     fam = nb.groupby("family").agg(seeds=("detector", "size"), detected=("detected", "mean"),
-                                   extra_fa=("extra_fa", "mean"), nb_P50=("nb_P50", "mean"),
+                                   n_fa=("n_fa", "mean"), nb_P50=("nb_P50", "mean"),
                                    nb_P5=("nb_P5", "mean"), nb_P95=("nb_P95", "mean"),
                                    p_nb_pos=("p_nb_pos", "mean")).round(2).sort_values("nb_P50", ascending=False)
     fam.to_csv(out / "net_benefit_by_family.csv")
@@ -109,6 +118,8 @@ def main():
         f"site={args.site} policy={args.policy} baseline={args.baseline} folds={args.folds} "
         f"events={args.events_def} n={args.n} seed={args.seed} W3={W3}\n"
         f"placeholders ({len(ph)}): {', '.join(ph)}\n", encoding="utf-8")
+    log_runs([dict(fold=tag, seed=args.seed, stage="econ", model=f, metric_main="nb_P50", value=v)
+              for f, v in fam.nb_P50.items()], "w4_econ_v0.1", f"site={args.site};policy={args.policy};n={args.n}")
     if ph:
         print(f"WARNING: {len(ph)} placeholder parameters, results are not for reporting: {', '.join(ph)}")
     with pd.option_context("display.width", 200, "display.max_columns", 20):

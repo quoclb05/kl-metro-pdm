@@ -37,6 +37,12 @@ def test_earlier_alert_costs_less():
 
 def test_net_benefit_sign():
     p = base()
-    nb = costs.net_benefit(p, [10.0], [np.nan], [8.0], fa_base=0, fa_det=0)
+    nb = costs.net_benefit(p, [10.0], [np.nan], [8.0], n_fa=0)
     assert nb > 0
-    assert np.isclose(costs.net_benefit(p, [10.0], [8.0], [8.0], 0, 3), -3 * costs.cfa(p))
+    assert np.isclose(costs.net_benefit(p, [10.0], [8.0], [8.0], n_fa=3), -3 * costs.cfa(p))
+
+
+def test_lps_stays_in_service():
+    p = base()
+    assert np.isclose(costs.net_benefit(p, [10.0], [3.0], [np.nan], n_fa=0), 0)  # LPS still catches it
+    assert np.isclose(costs.net_benefit(p, [10.0], [3.0], [1.0], n_fa=0), 0)     # LPS alerts first
