@@ -1,0 +1,2 @@
+site=porto policy=a baseline=LPS_inservice_x30 folds=[1, 2, 3, 4] events=official n=100000 seed=0 q_esc~Beta(4,5) W3=D:\Thesis\kl-metro-pdm\results\w3_e8h
+placeholders (14): VTTS, w_s, w_w, N_on, h, D_str, N_blk, D_blk, K, C_op, C_corr, C_PM, C_insp, C_wear

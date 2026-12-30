@@ -1,0 +1,2 @@
+Độ nhạy của lợi ích ròng theo từng tham số (duty60>=0.5, porto)
+Nguồn: tác giả tính từ MetroPT-3 (Davari et al., 2023). Script: scripts/w4_econ_tornado.py

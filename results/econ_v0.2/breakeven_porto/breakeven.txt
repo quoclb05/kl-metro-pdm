@@ -1,0 +1,2 @@
+Đường hòa vốn theo chi phí máy nén và xác suất leo thang (duty60>=0.5, porto); phía trên đường là có lợi
+Nguồn: tác giả tính từ MetroPT-3 (Davari et al., 2023). Script: scripts/w4_econ_breakeven.py
